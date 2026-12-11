@@ -7,6 +7,8 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -48,6 +50,9 @@ public class MainActivity extends AppCompatActivity {
     private RewardedAd rewardedAd;
     private boolean pendingNotificationNews = false;
     private int pendingNewsIndex = -1;
+    private boolean webViewReady = false;
+    private boolean adsInitialized = false;
+    private final Handler handler = new Handler(Looper.getMainLooper());
 
     private static final String INTERSTITIAL_ID = "ca-app-pub-1607968585289432/5753032196";
     private static final String REWARDED_ID = "ca-app-pub-1607968585289432/1155311631";
@@ -71,10 +76,14 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         MobileAds.initialize(this, initializationStatus -> {
+            adsInitialized = true;
             loadInterstitial();
             loadRewarded();
-            loadAppOpenAd();
             loadBannerAd();
+            // Show app open ad only if NOT coming from notification
+            if (!pendingNotificationNews) {
+                loadAppOpenAd();
+            }
         });
 
         setupWebView();
@@ -85,13 +94,60 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        handleNotificationIntent(intent);
+        setIntent(intent);
+        if (intent != null && intent.getBooleanExtra("from_notification", false)) {
+            pendingNotificationNews = true;
+            pendingNewsIndex = intent.getIntExtra("news_index", -1);
+            // App is already running, WebView is ready — show ad then news immediately
+            if (webViewReady) {
+                showAdThenNews();
+            }
+        }
     }
 
     private void handleNotificationIntent(Intent intent) {
         if (intent != null && intent.getBooleanExtra("from_notification", false)) {
             pendingNotificationNews = true;
             pendingNewsIndex = intent.getIntExtra("news_index", -1);
+        }
+    }
+
+    private void showAdThenNews() {
+        if (!pendingNotificationNews) return;
+        pendingNotificationNews = false;
+        final int newsIdx = pendingNewsIndex;
+
+        runOnUiThread(() -> {
+            if (interstitialAd != null) {
+                interstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                    @Override
+                    public void onAdDismissedFullScreenContent() {
+                        interstitialAd = null;
+                        loadInterstitial();
+                        navigateToNews(newsIdx);
+                    }
+                    @Override
+                    public void onAdFailedToShowFullScreenContent(AdError error) {
+                        interstitialAd = null;
+                        loadInterstitial();
+                        navigateToNews(newsIdx);
+                    }
+                });
+                interstitialAd.show(MainActivity.this);
+            } else {
+                // Ad not ready — show web interstitial then navigate
+                webView.evaluateJavascript(
+                    "AdManager.showInterstitial(function(){ showSection('news'); });", null);
+                // Also try loading a fresh ad for next time
+                loadInterstitial();
+            }
+        });
+    }
+
+    private void navigateToNews(int newsIdx) {
+        if (webView != null) {
+            webView.evaluateJavascript(
+                "window.onNotificationClick(" + newsIdx + ")", null);
         }
     }
 
@@ -159,34 +215,12 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
+                webViewReady = true;
+
+                // If launched from notification (cold start), show ad then news
                 if (pendingNotificationNews) {
-                    pendingNotificationNews = false;
-                    // Show interstitial ad first, then navigate to news
-                    runOnUiThread(() -> {
-                        if (interstitialAd != null) {
-                            final int newsIdx = pendingNewsIndex;
-                            interstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                                @Override
-                                public void onAdDismissedFullScreenContent() {
-                                    interstitialAd = null;
-                                    loadInterstitial();
-                                    webView.evaluateJavascript(
-                                        "window.onNotificationClick(" + newsIdx + ")", null);
-                                }
-                                @Override
-                                public void onAdFailedToShowFullScreenContent(AdError error) {
-                                    interstitialAd = null;
-                                    loadInterstitial();
-                                    webView.evaluateJavascript(
-                                        "window.onNotificationClick(" + newsIdx + ")", null);
-                                }
-                            });
-                            interstitialAd.show(MainActivity.this);
-                        } else {
-                            webView.evaluateJavascript(
-                                "window.onNotificationClick(" + pendingNewsIndex + ")", null);
-                        }
-                    });
+                    // Wait a moment for ads to initialize
+                    handler.postDelayed(() -> showAdThenNews(), 1500);
                 }
             }
         });
@@ -202,22 +236,12 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void onAdLoaded(InterstitialAd ad) {
                     interstitialAd = ad;
-                    ad.setFullScreenContentCallback(new FullScreenContentCallback() {
-                        @Override
-                        public void onAdDismissedFullScreenContent() {
-                            interstitialAd = null;
-                            loadInterstitial();
-                        }
-                        @Override
-                        public void onAdFailedToShowFullScreenContent(AdError error) {
-                            interstitialAd = null;
-                            loadInterstitial();
-                        }
-                    });
                 }
                 @Override
                 public void onAdFailedToLoad(LoadAdError error) {
                     interstitialAd = null;
+                    // Retry after 10 seconds
+                    handler.postDelayed(() -> loadInterstitial(), 10000);
                 }
             });
     }
@@ -282,6 +306,18 @@ public class MainActivity extends AppCompatActivity {
         public void showInterstitial() {
             runOnUiThread(() -> {
                 if (interstitialAd != null) {
+                    interstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                        @Override
+                        public void onAdDismissedFullScreenContent() {
+                            interstitialAd = null;
+                            loadInterstitial();
+                        }
+                        @Override
+                        public void onAdFailedToShowFullScreenContent(AdError error) {
+                            interstitialAd = null;
+                            loadInterstitial();
+                        }
+                    });
                     interstitialAd.show(MainActivity.this);
                 } else {
                     loadInterstitial();
@@ -307,7 +343,7 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public void showBanner(String containerId) {
-            // Banners are handled via the native ad container in layout
+            // Banners handled via native ad container in layout
         }
 
         @JavascriptInterface
