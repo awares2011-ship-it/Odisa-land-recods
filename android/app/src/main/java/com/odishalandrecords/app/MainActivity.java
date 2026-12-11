@@ -110,11 +110,12 @@ public class MainActivity extends AppCompatActivity {
     private void scheduleNewsNotifications() {
         PeriodicWorkRequest newsWork = new PeriodicWorkRequest.Builder(
             NewsNotificationWorker.class, 30, TimeUnit.MINUTES)
+            .setInitialDelay(1, TimeUnit.MINUTES)
             .build();
 
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
             "odisha_news_notifications",
-            ExistingPeriodicWorkPolicy.KEEP,
+            ExistingPeriodicWorkPolicy.UPDATE,
             newsWork
         );
     }
