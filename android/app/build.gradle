@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace 'com.odishalandrecords.app'
-    compileSdk 35
+    compileSdk 36
 
     signingConfigs {
         release {
@@ -18,9 +18,9 @@ android {
     defaultConfig {
         applicationId "com.odishalandrecords.app"
         minSdk 24
-        targetSdk 35
-        versionCode 4
-        versionName "1.4.0"
+        targetSdk 36
+        versionCode 5
+        versionName "1.4.3"
 
         manifestPlaceholders = [
             admobAppId: "ca-app-pub-1607968585289432~8379195538"
