@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.odishalandrecords.app'
+    compileSdk 35
+
+    signingConfigs {
+        release {
+            storeFile file('../keystore/release-key.jks')
+            storePassword 'OdishaLand2024'
+            keyAlias 'odisha-land-records'
+            keyPassword 'OdishaLand2024'
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.odishalandrecords.app"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+
+        manifestPlaceholders = [
+            admobAppId: "ca-app-pub-1607968585289432~8379195538"
+        ]
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    bundle {
+        language { enableSplit = true }
+        density { enableSplit = true }
+        abi { enableSplit = true }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+    implementation 'androidx.work:work-runtime:2.10.0'
+    implementation 'androidx.core:core:1.15.0'
+}

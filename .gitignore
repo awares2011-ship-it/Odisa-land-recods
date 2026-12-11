@@ -1,0 +1,23 @@
+# Build outputs
+android/app/build/
+android/build/
+android/.gradle/
+build-output/
+
+# Keystore (keep private)
+android/keystore/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local config
+local.properties

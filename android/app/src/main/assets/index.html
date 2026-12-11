@@ -1,0 +1,3186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ଓଡ଼ିଶା Land Records Odisha</title>
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="apple-touch-icon" href="logo.webp">
+<meta name="claude:search" content="ଓଡ଼ିଶା Land Records Odisha - Search RoR (Record of Rights) by district, tahasil, village, khata number, plot number or tenant name. Smart news notifications for farming updates every 30 minutes. Mobile-first land records app with Bhulekh integration.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*
+  ଓଡ଼ିଶା Land Records Odisha App
+  Palette: teal + cool slate + multi-color accents
+  Fonts: Noto Sans (body), Noto Sans Oriya (Odia text)
+  Layout: mobile-first single-page app with tab navigation
+*/
+:root {
+  --primary-700: #0f766e;
+  --primary-600: #0d9488;
+  --primary-500: #14b8a6;
+  --primary-100: #ccfbf1;
+  --primary-50: #f0fdfa;
+  --sand-100: #fef3c7;
+  --sand-50: #fffbeb;
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-500: #64748b;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  --white: #ffffff;
+  --red-600: #dc2626;
+  --green-600: #16a34a;
+  --green-100: #dcfce7;
+  --green-50: #f0fdf4;
+  --teal-600: #0d9488;
+  --teal-100: #ccfbf1;
+  --teal-50: #f0fdfa;
+  --blue-600: #2563eb;
+  --blue-100: #dbeafe;
+  --blue-50: #eff6ff;
+  --purple-600: #9333ea;
+  --purple-100: #f3e8ff;
+  --purple-50: #faf5ff;
+  --pink-600: #db2777;
+  --pink-100: #fce7f3;
+  --pink-50: #fdf2f8;
+  --bg: var(--slate-50);
+  --surface: var(--white);
+  --text: var(--slate-900);
+  --text-secondary: var(--slate-500);
+  --text-muted: var(--slate-300);
+  --border: var(--slate-200);
+  --accent: var(--primary-600);
+  --accent-light: var(--primary-100);
+  --accent-surface: var(--primary-50);
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+  --radius: 12px;
+  --radius-sm: 8px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #042f2e;
+    --surface: #0a3d3c;
+    --text: #e0f7f5;
+    --text-secondary: #94a3b8;
+    --text-muted: #475569;
+    --border: #134e4a;
+    --accent: #5eead4;
+    --accent-light: #0a3d3c;
+    --accent-surface: #042f2e;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.25);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #042f2e;
+  --surface: #0a3d3c;
+  --text: #e0f7f5;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --border: #134e4a;
+  --accent: #5eead4;
+  --accent-light: #0a3d3c;
+  --accent-surface: #042f2e;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.25);
+  color-scheme: dark;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: 'Noto Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.odia { font-family: 'Noto Sans Oriya', 'Noto Sans', sans-serif; }
+
+/* Header */
+.app-header {
+  background: var(--accent);
+  color: var(--white);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+:root[data-theme="dark"] .app-header,
+:root:not([data-theme="light"]) .app-header { color: #1a0f00; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .app-header { color: #1a0f00; }
+}
+
+.app-logo {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.app-logo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.app-header h1 { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.app-header .subtitle { font-size: 11px; opacity: 0.85; font-weight: 400; }
+
+/* Main scroll area */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px 6px;
+  gap: 2px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  transition: color 0.15s;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+.nav-item.active { color: var(--accent); }
+.nav-item svg { width: 22px; height: 22px; }
+
+/* Sections */
+.section { display: none; padding: 16px; }
+.section.active { display: block; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.card-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-icon.green { background: var(--green-50); color: var(--green-600); }
+.card-icon.teal { background: var(--accent-light); color: var(--accent); }
+.card-icon.blue { background: #eff6ff; color: var(--blue-600); }
+.card-icon.purple { background: var(--purple-50); color: var(--purple-600); }
+.card-icon.pink { background: var(--pink-50); color: var(--pink-600); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card-icon.teal { background: #042f2e; }
+  :root:not([data-theme="light"]) .card-icon.blue { background: #001233; }
+}
+:root[data-theme="dark"] .card-icon.teal { background: #042f2e; }
+:root[data-theme="dark"] .card-icon.blue { background: #001233; }
+
+.card-title { font-size: 14px; font-weight: 600; }
+.card-desc { font-size: 12px; color: var(--text-secondary); }
+
+/* Form */
+.form-group { margin-bottom: 14px; }
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.form-select, .form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.form-select:focus, .form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.15);
+}
+
+.form-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Search type tabs */
+.search-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+}
+
+.search-tab {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.search-tab.active {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+
+:root[data-theme="dark"] .search-tab.active { color: #0c1a0f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .search-tab.active { color: #0c1a0f; }
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s;
+}
+
+.btn:active { opacity: 0.85; }
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--white);
+}
+
+:root[data-theme="dark"] .btn-primary { color: #0c1a0f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary { color: #0c1a0f; }
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+}
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Quick actions grid */
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.quick-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  transition: box-shadow 0.15s;
+}
+
+.quick-card:active { box-shadow: var(--shadow-md); }
+
+.quick-card-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+
+.quick-card-label { font-size: 12px; font-weight: 600; text-align: center; }
+
+/* Result card */
+.result-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.result-header {
+  background: var(--accent-surface);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-header h3 { font-size: 14px; font-weight: 700; color: var(--accent); }
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.result-row:last-child { border-bottom: none; }
+.result-label { color: var(--text-secondary); font-weight: 500; }
+.result-value { font-weight: 600; text-align: right; max-width: 55%; }
+
+/* News */
+.news-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.news-item:last-child { border-bottom: none; }
+
+.news-thumb {
+  width: 72px; height: 72px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-light);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  overflow: hidden;
+}
+
+.news-body { flex: 1; min-width: 0; }
+
+.news-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-meta { font-size: 11px; color: var(--text-secondary); }
+
+.news-category {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--accent-light);
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+/* Filter pills */
+.filter-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.filter-row::-webkit-scrollbar { display: none; }
+
+.filter-pill {
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.filter-pill.active {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Info section */
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.info-item:last-child { border-bottom: none; }
+
+.info-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Stat banner */
+/* Hero Banner */
+.hero-banner { margin-bottom: 16px; }
+.hero-map {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 60%, #115e59 100%);
+  border-radius: var(--radius);
+  padding: 20px 16px 16px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.hero-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.hero-icon img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.hero-title { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+.hero-sub { font-size: 12px; opacity: 0.9; margin-bottom: 14px; }
+
+:root[data-theme="dark"] .hero-map { color: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-map { color: #fff; }
+}
+
+/* Notification Banner */
+.notif-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  animation: notifSlide 0.3s ease-out;
+}
+@keyframes notifSlide { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.notif-bell { position: relative; color: var(--accent); flex-shrink: 0; }
+.notif-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; position: absolute; top: -2px; right: -2px; }
+.notif-text { flex: 1; font-size: 12px; color: var(--text); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.notif-action { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+
+/* Section Title */
+.home-section-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--text); display: flex; align-items: center; gap: 6px; }
+
+/* Notification CTA */
+.notif-cta { border: 1px dashed #2563eb; background: #eff6ff; }
+:root[data-theme="dark"] .notif-cta { background: #001233; border-color: #3b82f6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .notif-cta { background: #001233; border-color: #3b82f6; } }
+
+.stat-row { display: flex; gap: 8px; }
+
+.stat-chip {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+.stat-num { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 10px; opacity: 0.85; }
+
+/* RoR Document Display */
+/* ============ RoR Document ============ */
+.ror-document {
+  background: #fff;
+  border: 1px solid #b0b0b0;
+  border-radius: 6px;
+  padding: 0;
+  margin-bottom: 16px;
+  color: #000;
+  font-size: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ror-doc-header {
+  background: #fff;
+  text-align: center;
+  padding: 12px 10px 8px;
+  border-bottom: 2px solid #000;
+}
+
+.ror-bhulekh-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.ror-bhulekh-banner .ror-emblem {
+  width: 50px; height: 50px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; line-height: 1;
+}
+
+.ror-bhulekh-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ror-bhulekh-title .b-blue { color: #0000cc; }
+.ror-bhulekh-title .b-red { color: #cc0000; }
+.ror-bhulekh-title .b-green { color: #008800; }
+.ror-bhulekh-title .b-orange { color: #cc6600; }
+
+.ror-bhulekh-sub {
+  font-size: 12px;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+
+.ror-doc-body {
+  padding: 12px;
+  background: #fff;
+}
+
+.ror-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0000cc;
+  margin: 8px 0 12px;
+  font-family: 'Noto Sans Oriya', 'Noto Sans', sans-serif;
+}
+
+.ror-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-family: 'Noto Sans Oriya', 'Noto Sans', sans-serif;
+  line-height: 1.8;
+}
+
+.ror-meta-left { color: #cc0000; }
+.ror-meta-mid { color: #000; }
+.ror-meta-right { color: #0000cc; }
+
+.ror-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 8px;
+}
+
+.ror-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 300px;
+  font-family: 'Noto Sans Oriya', 'Noto Sans', sans-serif;
+}
+
+.ror-table th, .ror-table td {
+  border: 1px solid #000;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ror-table th {
+  background: #fff;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.ror-table th.hdr-red { color: #cc0000; }
+.ror-table th.hdr-blue { color: #0000cc; }
+.ror-table th.hdr-green { color: #008800; }
+
+.ror-table td {
+  color: #000;
+  line-height: 1.4;
+  font-size: 12px;
+}
+
+.ror-table td a { color: #0000cc; }
+
+.ror-stamp {
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #000;
+  font-size: 11px;
+  color: #666;
+  margin: 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ror-footer {
+  background: #fff;
+  padding: 8px 12px;
+  border-top: 1px solid #000;
+  font-size: 11px;
+  color: #cc0000;
+  font-weight: 600;
+}
+
+.ror-footer-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ror-footer-buttons button {
+  background: #4da6ff;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ror-disclaimer {
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+  margin-top: 12px;
+  line-height: 1.5;
+  padding: 0 8px;
+}
+
+/* ============ Download Preview Overlay ============ */
+.download-preview-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 999;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+}
+.download-preview-overlay.show { display: flex; }
+.download-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+.download-preview-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.download-preview-body {
+  flex: 1;
+  overflow: auto;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.download-preview-body img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #444;
+  background: #fff;
+}
+.download-preview-body iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #fff;
+}
+.download-preview-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #111;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+}
+.download-preview-actions button {
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-preview-share {
+  background: #16a34a;
+  color: #fff;
+}
+.btn-preview-close {
+  background: #333;
+  color: #fff;
+}
+
+/* ============ Download buttons ============ */
+.download-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-download {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn-download:active { opacity: 0.85; transform: scale(0.97); }
+
+.btn-download-pdf {
+  background: #dc2626;
+  color: #fff;
+}
+
+.btn-download-png {
+  background: var(--blue-600);
+  color: #fff;
+}
+
+.btn-download-print {
+  background: var(--slate-700);
+  color: #fff;
+}
+
+/* Loading spinner */
+.spinner {
+  display: none;
+  width: 20px; height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Alert */
+.alert {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: none;
+}
+
+.alert-info {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.alert-success {
+  background: var(--accent-light);
+  color: #c2410c;
+  border: 1px solid #86efac;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .alert-info { background: #001233; color: #93c5fd; border-color: #1e3a5f; }
+  :root:not([data-theme="light"]) .alert-success { background: #052e16; color: #4ade80; border-color: #14532d; }
+  :root:not([data-theme="light"]) .alert-error { background: #2d0a0a; color: #fca5a5; border-color: #450a0a; }
+}
+:root[data-theme="dark"] .alert-info { background: #001233; color: #93c5fd; border-color: #1e3a5f; }
+:root[data-theme="dark"] .alert-success { background: #052e16; color: #4ade80; border-color: #14532d; }
+:root[data-theme="dark"] .alert-error { background: #2d0a0a; color: #fca5a5; border-color: #450a0a; }
+
+/* Back button */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-weight: 600;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-secondary);
+}
+
+.empty-state svg { width: 48px; height: 48px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state p { font-size: 13px; }
+
+/* External link */
+.ext-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 1.5s; }
+}
+
+/* Ad Containers */
+.ad-container {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  position: relative;
+}
+
+.ad-banner {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.ad-banner-large { min-height: 100px; }
+
+.ad-label {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.ad-native-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin: 8px 0;
+  position: relative;
+}
+
+/* Farmer Tools Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  transition: box-shadow 0.15s, transform 0.1s;
+  text-align: center;
+}
+
+.tool-card:active { box-shadow: var(--shadow-md); transform: scale(0.97); }
+
+.tool-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+
+.tool-label { font-size: 11px; font-weight: 600; line-height: 1.3; }
+.tool-sub { font-size: 9px; color: var(--text-secondary); font-weight: 400; }
+
+/* Interstitial Overlay */
+.interstitial-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.interstitial-overlay.show { display: flex; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.interstitial-box {
+  background: var(--surface);
+  border-radius: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.interstitial-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  z-index: 10;
+}
+
+.interstitial-timer {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* Privacy link */
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.legal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  background: var(--surface);
+  transition: background 0.15s;
+}
+
+.legal-link:active { background: var(--accent-light); }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="app-header">
+  <div class="app-logo"><img src="logo.webp" alt="ଓଡ଼ିଶା Land Records"></div>
+  <div>
+    <h1 data-i18n="app_title"><span class="odia">ଓଡ଼ିଶା</span> Land Records</h1>
+    <div class="subtitle" data-i18n="app_subtitle">Odisha &middot; <span class="odia">ଜମି ଅଭିଲେଖ</span></div>
+  </div>
+</header>
+
+<!-- Main scroll area -->
+<div class="main-content">
+
+  <!-- HOME SECTION -->
+  <div class="section active" id="sec-home">
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div class="hero-map">
+        <svg viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:90px;height:72px;opacity:0.15;position:absolute;right:12px;top:12px">
+          <path d="M100 10c20 5 45 10 60 30s15 40 10 55-20 30-40 40-45 15-65 10-35-15-45-35S10 60 20 40 80 5 100 10z" fill="#fff"/>
+        </svg>
+        <div class="hero-icon"><img src="logo.webp" alt="ଓଡ଼ିଶା Land Records"></div>
+        <h2 class="hero-title" data-i18n="hero_title"><span class="odia">ଓଡ଼ିଶା</span> Land Records</h2>
+        <p class="hero-sub" data-i18n="hero_sub">Record of Rights (RoR) &middot; <span class="odia">ଅଧିକାର ଅଭିଲେଖ</span></p>
+        <div class="stat-row">
+          <div class="stat-chip" style="background:rgba(255,255,255,0.18)">
+            <div class="stat-num">30</div>
+            <div class="stat-label" data-i18n="districts">Districts</div>
+          </div>
+          <div class="stat-chip" style="background:rgba(255,255,255,0.13)">
+            <div class="stat-num">317</div>
+            <div class="stat-label" data-i18n="tahasils">Tahasils</div>
+          </div>
+          <div class="stat-chip" style="background:rgba(255,255,255,0.09)">
+            <div class="stat-num">51K+</div>
+            <div class="stat-label" data-i18n="villages">Villages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Banner -->
+    <div class="notif-banner" id="notif-banner" style="display:none">
+      <div class="notif-bell">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 14.5c.83 0 1.5-.67 1.5-1.5h-3c0 .83.67 1.5 1.5 1.5zM12 10V7a4 4 0 00-8 0v3l-1.5 2h11L12 10z"/></svg>
+        <span class="notif-dot" id="notif-dot"></span>
+      </div>
+      <div class="notif-text" id="notif-text">Loading latest news...</div>
+      <button class="notif-action" onclick="openNotifWithAd()">View</button>
+    </div>
+
+    <!-- Quick Actions -->
+    <h3 class="home-section-title" data-i18n="quick_actions">Quick Actions</h3>
+    <div class="quick-grid">
+      <div class="quick-card" style="border-top:3px solid #2563eb" onclick="showSection('search')">
+        <div class="quick-card-icon" style="background:#dbeafe;color:#2563eb">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <div class="quick-card-label" data-i18n="search_ror">Search RoR<br><span class="odia" style="font-size:10px;font-weight:400;opacity:0.7">ଖୋଜନ୍ତୁ</span></div>
+      </div>
+      <div class="quick-card" style="border-top:3px solid #16a34a" onclick="showSection('search'); setSearchTab('plot')">
+        <div class="quick-card-icon" style="background:#dcfce7;color:#16a34a">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+        </div>
+        <div class="quick-card-label" data-i18n="plot_details">Plot Details<br><span class="odia" style="font-size:10px;font-weight:400;opacity:0.7">ପ୍ଲଟ ବିବରଣୀ</span></div>
+      </div>
+      <div class="quick-card" style="border-top:3px solid #9333ea" onclick="showSection('search'); setSearchTab('tenant')">
+        <div class="quick-card-icon" style="background:#f3e8ff;color:#9333ea">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="quick-card-label" data-i18n="by_name">By Name<br><span class="odia" style="font-size:10px;font-weight:400;opacity:0.7">ନାମ ଅନୁସାରେ</span></div>
+      </div>
+      <div class="quick-card" style="border-top:3px solid #db2777" onclick="showSection('news')">
+        <div class="quick-card-icon" style="background:#fce7f3;color:#db2777">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2"/></svg>
+        </div>
+        <div class="quick-card-label" data-i18n="farmers_news_btn">Farmers News<br><span class="odia" style="font-size:10px;font-weight:400;opacity:0.7">କୃଷକ ସମାଚାର</span></div>
+      </div>
+    </div>
+
+    <!-- Banner Ad - Home Top -->
+    <div class="ad-container" id="ad-home-top">
+      <span class="ad-label">Ad</span>
+      <div class="ad-banner" id="ad-banner-home" data-ad-unit="ca-app-pub-1607968585289432/5703709546" style="width:100%">
+        <span>Advertisement</span>
+      </div>
+    </div>
+
+    <!-- Farmer Tools -->
+    <h3 class="home-section-title">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000-1.4l-1.6-1.6a1 1 0 00-1.4 0l-1.3 1.3 3 3 1.3-1.3zM5.3 10.7l3-3-3-3-3 3v3h3z"/></svg>
+      <span data-i18n="farmer_tools">Farmer Tools / <span class="odia">କୃଷକ ଉପକରଣ</span></span>
+    </h3>
+    <div class="tools-grid">
+      <a class="tool-card" href="https://enam.gov.in/web/dashboard/trade-data" target="_blank" onclick="showAdBeforeLink(event, this.href)">
+        <div class="tool-icon" style="background:#fff7ed;color:#ea580c">📊</div>
+        <div class="tool-label">Mandi Prices<br><span class="tool-sub odia">ମଣ୍ଡି ଦର</span></div>
+      </a>
+      <a class="tool-card" href="https://mausam.imd.gov.in/bhubaneswar/" target="_blank" onclick="showAdBeforeLink(event, this.href)">
+        <div class="tool-icon" style="background:#dbeafe;color:#2563eb">🌤️</div>
+        <div class="tool-label">Weather<br><span class="tool-sub odia">ପାଣିପାଗ</span></div>
+      </a>
+      <a class="tool-card" href="https://soilhealth.dac.gov.in/" target="_blank" onclick="showAdBeforeLink(event, this.href)">
+        <div class="tool-icon" style="background:#fef3c7;color:#b45309">🧪</div>
+        <div class="tool-label">Soil Health<br><span class="tool-sub odia">ମାଟି ସ୍ୱାସ୍ଥ୍ୟ</span></div>
+      </a>
+      <a class="tool-card" href="https://pmfby.gov.in/" target="_blank" onclick="showAdBeforeLink(event, this.href)">
+        <div class="tool-icon" style="background:#f3e8ff;color:#9333ea">🛡️</div>
+        <div class="tool-label">Crop Insurance<br><span class="tool-sub odia">ଫସଲ ବୀମା</span></div>
+      </a>
+      <a class="tool-card" href="https://agmarknet.gov.in/" target="_blank" onclick="showAdBeforeLink(event, this.href)">
+        <div class="tool-icon" style="background:#fce7f3;color:#db2777">💹</div>
+        <div class="tool-label">Agri Market<br><span class="tool-sub odia">କୃଷି ବଜାର</span></div>
+      </a>
+      <a class="tool-card" href="https://www.india.gov.in/topics/agriculture" target="_blank" onclick="showAdBeforeLink(event, this.href)">
+        <div class="tool-icon" style="background:#e0f2fe;color:#0284c7">📋</div>
+        <div class="tool-label">Govt Schemes<br><span class="tool-sub odia">ସରକାରୀ ଯୋଜନା</span></div>
+      </a>
+      <a class="tool-card" href="https://www.nabard.org/" target="_blank" onclick="showAdBeforeLink(event, this.href)">
+        <div class="tool-icon" style="background:#f0fdf4;color:#15803d">🏦</div>
+        <div class="tool-label">Farm Loans<br><span class="tool-sub odia">କୃଷି ଋଣ</span></div>
+      </a>
+    </div>
+
+    <!-- Recent Searches -->
+    <h3 class="home-section-title" data-i18n="recent_searches">Recent Searches</h3>
+    <div class="card">
+      <div id="recent-searches">
+        <div class="empty-state">
+          <svg width="48" height="48" fill="none" stroke="var(--text-muted)" stroke-width="1.5"><circle cx="24" cy="24" r="20"/><path d="M24 14v10l7 7"/></svg>
+          <p>No recent searches yet.<br>Start by searching a land record.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enable Notifications CTA -->
+    <div class="card notif-cta" id="notif-cta" style="display:none">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="logo.webp" alt="Notifications" style="width:40px;height:40px;border-radius:10px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,0.12)">
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px" data-i18n="enable_news_notif">Enable News Notifications</div>
+          <div style="font-size:12px;color:var(--text-secondary)">Get farming news every 30 minutes</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px;font-size:13px;padding:10px" onclick="enableNotifications()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px"><path d="M8 14c.83 0 1.5-.67 1.5-1.5h-3c0 .83.67 1.5 1.5 1.5zM12 10V7a4 4 0 00-8 0v3l-1.5 2h11L12 10z"/></svg>
+        <span data-i18n="btn_enable_notif">Enable Notifications</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SEARCH SECTION -->
+  <div class="section" id="sec-search">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon green">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l-4-4m2-3.5A5.5 5.5 0 117.5 2a5.5 5.5 0 015 5.5z"/></svg>
+        </div>
+        <div>
+          <div class="card-title" data-i18n="search_land_records">Search Land Records</div>
+          <div class="card-desc odia" data-i18n="search_land_records_sub">ଜମି ଅଭିଲେଖ ଖୋଜନ୍ତୁ</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="sel-district" data-i18n="label_district">District / <span class="odia">ଜିଲ୍ଲା</span></label>
+        <select class="form-select" id="sel-district" onchange="onDistrictChange()">
+          <option value="">-- Select District --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="sel-tahasil" data-i18n="label_tahasil">Tahasil / <span class="odia">ତହସିଲ</span></label>
+        <select class="form-select" id="sel-tahasil" disabled onchange="onTahasilChange()">
+          <option value="">-- Select Tahasil --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="sel-village" data-i18n="label_village">Village / <span class="odia">ଗ୍ରାମ</span></label>
+        <select class="form-select" id="sel-village" disabled>
+          <option value="">-- Select Village --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="search_by">Search By</label>
+        <div class="search-tabs">
+          <button class="search-tab active" data-tab="khata" onclick="setSearchTab('khata')" data-i18n="tab_khata">Khata No.</button>
+          <button class="search-tab" data-tab="plot" onclick="setSearchTab('plot')" data-i18n="tab_plot">Plot No.</button>
+          <button class="search-tab" data-tab="tenant" onclick="setSearchTab('tenant')" data-i18n="tab_tenant">Tenant Name</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="fg-khata">
+        <label class="form-label" for="inp-khata" data-i18n="label_khata">Khata Number / <span class="odia">ଖାତା ନମ୍ବର</span></label>
+        <input class="form-input" type="text" id="inp-khata" placeholder="Enter Khata Number" inputmode="numeric">
+      </div>
+
+      <div class="form-group" id="fg-plot" style="display:none">
+        <label class="form-label" for="inp-plot" data-i18n="label_plot">Plot Number / <span class="odia">ପ୍ଲଟ ନମ୍ବର</span></label>
+        <input class="form-input" type="text" id="inp-plot" placeholder="Enter Plot Number" inputmode="numeric">
+      </div>
+
+      <div class="form-group" id="fg-tenant" style="display:none">
+        <label class="form-label" for="inp-tenant" data-i18n="label_tenant">Tenant Name / <span class="odia">ରୟତ ନାମ</span></label>
+        <input class="form-input" type="text" id="inp-tenant" placeholder="Enter Tenant Name">
+      </div>
+
+      <div class="alert alert-error" id="search-error"></div>
+
+      <button class="btn btn-primary" id="btn-search" onclick="doSearch()">
+        <span id="btn-search-text" data-i18n="btn_search">Search Records</span>
+        <div class="spinner" id="btn-search-spinner"></div>
+      </button>
+
+      <a href="https://bhulekh.ori.nic.in/RoRView.aspx" target="_blank" class="ext-link" style="justify-content:center;margin-top:14px">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1H2a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1V8M8 1h5v5M13 1L6 8"/></svg>
+        Open Bhulekh Portal Directly
+      </a>
+    </div>
+  </div>
+
+  <!-- RESULTS SECTION -->
+  <div class="section" id="sec-results">
+    <button class="back-btn" onclick="showSection('search')">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 1L4 8l7 7"/></svg>
+      Back to Search
+    </button>
+    <div id="download-bar-container"></div>
+    <div id="results-container"></div>
+  </div>
+
+  <!-- NEWS SECTION -->
+  <div class="section" id="sec-news">
+    <div style="margin-bottom:14px">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:2px" data-i18n="farmers_news_heading">Farmers News</h2>
+      <p style="font-size:12px;color:var(--text-secondary)" class="odia">କୃଷକ ସମାଚାର</p>
+    </div>
+
+    <!-- Banner Ad - News Top -->
+    <div class="ad-container" id="ad-news-top">
+      <span class="ad-label">Ad</span>
+      <div class="ad-banner" id="ad-banner-news" data-ad-unit="ca-app-pub-1607968585289432/5703709546" style="width:100%">
+        <span>Advertisement</span>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-pill active" data-filter="all" onclick="filterNews('all')">All</button>
+      <button class="filter-pill" data-filter="scheme" onclick="filterNews('scheme')">Schemes</button>
+      <button class="filter-pill" data-filter="price" onclick="filterNews('price')">MSP &amp; Prices</button>
+      <button class="filter-pill" data-filter="weather" onclick="filterNews('weather')">Weather</button>
+      <button class="filter-pill" data-filter="tech" onclick="filterNews('tech')">Agri-Tech</button>
+    </div>
+
+    <div id="news-list"></div>
+
+    <!-- Banner Ad - News Bottom -->
+    <div class="ad-container" id="ad-news-bottom" style="margin-top:12px">
+      <span class="ad-label">Ad</span>
+      <div class="ad-banner ad-banner-large" id="ad-banner-news-btm" data-ad-unit="ca-app-pub-1607968585289432/5703709546" style="width:100%">
+        <span>Advertisement</span>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <a href="https://news.google.com/search?q=Odisha%20farmer%20agriculture&hl=en-IN" target="_blank" class="ext-link" style="justify-content:center">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1H2a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1V8M8 1h5v5M13 1L6 8"/></svg>
+        More on Google News
+      </a>
+      <a href="https://news.google.com/search?q=Odisha%20kisan%20krushi&hl=or-IN" target="_blank" class="ext-link" style="justify-content:center;margin-top:8px">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1H2a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1V8M8 1h5v5M13 1L6 8"/></svg>
+        <span class="odia">ଓଡ଼ିଆ ସମାଚାର ପଢ଼ନ୍ତୁ</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- INFO SECTION -->
+  <div class="section" id="sec-info">
+    <h2 style="font-size:18px;font-weight:700;margin-bottom:16px" data-i18n="about_help">About &amp; Help</h2>
+
+    <div class="card" style="text-align:center;padding:24px">
+      <img src="logo.webp" alt="ଓଡ଼ିଶା Land Records" style="width:72px;height:72px;border-radius:16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.15)">
+      <h3 style="font-size:16px;font-weight:700"><span class="odia">ଓଡ଼ିଶା</span> Land Records</h3>
+      <p style="font-size:12px;color:var(--text-secondary);margin-bottom:4px">Odisha &middot; <span class="odia">ଜମି ଅଭିଲେଖ</span></p>
+      <p style="font-size:11px;color:var(--text-muted)">Version 1.0.0</p>
+    </div>
+
+    <div class="card">
+      <a href="https://bhulekh.ori.nic.in/" target="_blank" class="info-item" style="text-decoration:none">
+        <div class="info-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="9" cy="9" r="8"/><path d="M9 5v4l3 3"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:14px">Bhulekh Official Portal</div>
+          <div style="font-size:12px;color:var(--text-secondary)">bhulekh.ori.nic.in</div>
+        </div>
+      </a>
+      <a href="https://revenue.odisha.gov.in/" target="_blank" class="info-item" style="text-decoration:none">
+        <div class="info-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M2 7h14"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:14px">Board of Revenue</div>
+          <div style="font-size:12px;color:var(--text-secondary)">revenue.odisha.gov.in</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="card">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:10px">What is RoR?</h4>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">
+        <strong>Record of Rights (RoR)</strong> is the primary land record document in Odisha,
+        equivalent to Maharashtra's 7/12 Satbara extract. It contains details about land ownership,
+        area, land type, tenant information, and encumbrances. The document is maintained by the
+        Revenue Department under the Board of Revenue, Odisha.
+      </p>
+      <h4 style="font-size:14px;font-weight:600;margin:14px 0 10px">Key Terms</h4>
+      <div class="result-row" style="padding:8px 0">
+        <span class="result-label">Khata <span class="odia">(ଖାତା)</span></span>
+        <span class="result-value" style="font-weight:400">Account/Holding no.</span>
+      </div>
+      <div class="result-row" style="padding:8px 0">
+        <span class="result-label">Plot <span class="odia">(ପ୍ଲଟ)</span></span>
+        <span class="result-value" style="font-weight:400">Survey plot number</span>
+      </div>
+      <div class="result-row" style="padding:8px 0">
+        <span class="result-label">Mouza <span class="odia">(ମୌଜା)</span></span>
+        <span class="result-value" style="font-weight:400">Revenue village</span>
+      </div>
+      <div class="result-row" style="padding:8px 0">
+        <span class="result-label">Tahasil <span class="odia">(ତହସିଲ)</span></span>
+        <span class="result-value" style="font-weight:400">Sub-district unit</span>
+      </div>
+      <div class="result-row" style="padding:8px 0;border:none">
+        <span class="result-label">Kissam <span class="odia">(କିସମ)</span></span>
+        <span class="result-value" style="font-weight:400">Land classification</span>
+      </div>
+    </div>
+
+    <!-- Source of Information -->
+    <div class="card" style="border-left:3px solid #2563eb">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:#2563eb">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span data-i18n="source_info">Source of Information</span>
+      </h4>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px">
+        All land record data displayed in this application is sourced from publicly available government databases:
+      </p>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.8">
+        <div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px">
+          <span style="color:#2563eb;font-weight:600">1.</span>
+          <span><strong>Bhulekh Odisha</strong> (bhulekh.ori.nic.in) &mdash; Official RoR/Khatiyan land records portal by NIC, Odisha</span>
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px">
+          <span style="color:#16a34a;font-weight:600">2.</span>
+          <span><strong>Board of Revenue, Odisha</strong> (revenue.odisha.gov.in) &mdash; Revenue administration, settlement and mutation records</span>
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px">
+          <span style="color:#9333ea;font-weight:600">3.</span>
+          <span><strong>National Informatics Centre (NIC)</strong> &mdash; Technology partner providing digital land records infrastructure</span>
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px">
+          <span style="color:#db2777;font-weight:600">4.</span>
+          <span><strong>Odisha Survey & Settlement Dept.</strong> &mdash; Land survey, map and cadastral records</span>
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px">
+          <span style="color:#ea580c;font-weight:600">5.</span>
+          <span><strong>District Revenue Offices</strong> &mdash; Tahasil-level land record administration across all 30 districts</span>
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px">
+          <span style="color:#0d9488;font-weight:600">6.</span>
+          <span><strong>Odisha Land Registration (IGRS)</strong> (igrodisha.gov.in) &mdash; Property registration and stamp duty information</span>
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px">
+          <span style="color:#7c3aed;font-weight:600">7.</span>
+          <span><strong>Odisha Space Applications Centre (ORSAC)</strong> &mdash; Satellite-based land mapping and GIS data</span>
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px">
+          <span style="color:#2563eb;font-weight:600">8.</span>
+          <span><strong>DILRMP (Digital India Land Records)</strong> (dilrmp.gov.in) &mdash; National land records modernization data</span>
+        </div>
+        <div style="padding:6px 0;display:flex;gap:8px">
+          <span style="color:#16a34a;font-weight:600">9.</span>
+          <span><strong>Farmers News & Schemes</strong> &mdash; Aggregated from official government press releases and agricultural advisories</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="card" style="border-left:3px solid var(--orange-500)">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--orange-500)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" transform="scale(0.75) translate(2,2)"/><path d="M9 7.5v3M9 13.5h.01" transform="scale(0.75) translate(2,2)"/></svg>
+        <span data-i18n="disclaimer">Disclaimer</span>
+      </h4>
+      <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.7">
+        <p style="margin-bottom:8px">
+          This application is <strong>NOT</strong> an official government application. It is an independent tool developed to provide convenient access to publicly available land record information from the Odisha Bhulekh (ଓଡ଼ିଶା ଭୂଲେଖ) portal.
+        </p>
+        <p style="margin-bottom:8px">
+          The data displayed here is for <strong>informational purposes only</strong> and should not be treated as a legal document. For any official, legal, or financial purposes related to land records, please:
+        </p>
+        <ul style="padding-left:18px;margin-bottom:8px">
+          <li style="margin-bottom:4px">Visit the official Bhulekh portal at <a href="https://bhulekh.ori.nic.in/" target="_blank" style="color:var(--accent);font-weight:600">bhulekh.ori.nic.in</a></li>
+          <li style="margin-bottom:4px">Contact your local Tahasil office for certified copies</li>
+          <li>Verify all information with the Board of Revenue, Odisha</li>
+        </ul>
+        <p>
+          The developers do not guarantee the accuracy, completeness, or timeliness of the data shown. Use this application at your own risk.
+        </p>
+      </div>
+    </div>
+
+    <!-- Privacy Policy -->
+    <div class="card" style="border-left:3px solid #2563eb">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:#2563eb">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="12" height="14" rx="2"/><path d="M7 7h4M7 10h4M7 13h2"/></svg>
+        <span data-i18n="privacy_policy">Privacy Policy</span>
+      </h4>
+      <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.7">
+        <p style="margin-bottom:8px">Your privacy is important to us. This application:</p>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <strong style="color:var(--text)">1. No Personal Data Collection</strong><br>
+          We do not collect, store, or transmit any personally identifiable information. All search operations are performed locally on your device.
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <strong style="color:var(--text)">2. Local Storage Only</strong><br>
+          Recent search history and app preferences (theme, notification settings) are stored only on your device using browser localStorage. No data is sent to our servers.
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <strong style="color:var(--text)">3. Third-Party Services</strong><br>
+          This app uses Google AdMob for advertisements. Google may collect device identifiers and usage data as per their <a href="https://policies.google.com/privacy" target="_blank" style="color:var(--accent);font-weight:600">Privacy Policy</a>. News content is sourced from public Google News RSS feeds.
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <strong style="color:var(--text)">4. Permissions</strong><br>
+          The app may request notification permissions for farming news alerts. This is optional and can be revoked from your device settings at any time.
+        </div>
+        <div style="padding:6px 0">
+          <strong style="color:var(--text)">5. Children's Privacy</strong><br>
+          This app is not directed at children under 13 and does not knowingly collect data from minors.
+        </div>
+      </div>
+    </div>
+
+    <!-- Terms & Conditions -->
+    <div class="card" style="border-left:3px solid #0d9488">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:#0d9488">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v14l5-3 5 3V4a2 2 0 00-2-2z" transform="scale(0.95)"/></svg>
+        <span data-i18n="terms_conditions">Terms &amp; Conditions</span>
+      </h4>
+      <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.7">
+        <p style="margin-bottom:8px"><strong>By using this application, you agree to the following terms:</strong></p>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <strong style="color:var(--text)">1. Use of Information</strong><br>
+          The land records data is sourced from public government portals. This app only provides a user-friendly interface and does not store, modify, or misrepresent any official data.
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <strong style="color:var(--text)">2. No Legal Authority</strong><br>
+          Records displayed here carry no legal authority. Only certified copies obtained from the Tahasil office or official Bhulekh portal are valid for legal purposes.
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <strong style="color:var(--text)">3. Data Accuracy</strong><br>
+          While we strive to present accurate data, we do not guarantee that the information is current, complete, or error-free. Data may differ from the latest official records.
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <strong style="color:var(--text)">4. Privacy</strong><br>
+          This app does not collect, store, or transmit any personal data. All searches are performed locally and recent search history is stored only on your device.
+        </div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <strong style="color:var(--text)">5. Intellectual Property</strong><br>
+          The app design, code, and content are protected. Government data remains the property of the Government of Odisha and NIC.
+        </div>
+        <div style="padding:6px 0">
+          <strong style="color:var(--text)">6. Limitation of Liability</strong><br>
+          The developers shall not be liable for any direct, indirect, or consequential damages arising from the use or inability to use this application or its data.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Section -->
+  <div class="section" id="sec-settings">
+    <h2 style="font-size:18px;font-weight:700;margin-bottom:16px" data-i18n="settings_heading">Settings</h2>
+
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--accent)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="3"/><path d="M12.22 12.22l1.42 1.42M4.36 4.36l1.42 1.42M1 9h2M15 9h2M4.36 13.64l1.42-1.42M12.22 5.78l1.42-1.42M9 1v2M9 15v2"/></svg>
+        <span data-i18n="appearance">Appearance</span>
+      </h4>
+      <div class="info-item" style="cursor:pointer" onclick="toggleTheme()">
+        <div class="info-icon" id="theme-icon-box">
+          <svg id="theme-icon-light" width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="9" cy="9" r="4"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.93 3.93l1.41 1.41M12.66 12.66l1.41 1.41M3.93 14.07l1.41-1.41M12.66 5.34l1.41-1.41"/></svg>
+          <svg id="theme-icon-dark" width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2" style="display:none"><path d="M15 11a7 7 0 01-9.9-9.9A7 7 0 0015 11z"/></svg>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px" data-i18n="theme">Theme</div>
+          <div style="font-size:12px;color:var(--text-secondary)" id="theme-label">Light Mode</div>
+        </div>
+        <div style="width:48px;height:28px;border-radius:14px;background:var(--accent);position:relative;transition:background 0.2s" id="theme-toggle">
+          <div style="width:22px;height:22px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:transform 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)" id="theme-toggle-knob"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid #2563eb">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:#2563eb" data-i18n="settings_language">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="8"/><path d="M9 5v4l3 3"/></svg>
+        Language / ଭାଷା
+      </h4>
+      <div class="info-item" style="cursor:pointer" onclick="setLanguage('en')">
+        <div class="info-icon" id="lang-icon-en">
+          <span style="font-weight:700;font-size:14px;color:#2563eb">EN</span>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px">English</div>
+          <div style="font-size:12px;color:var(--text-secondary)">ଇଂରାଜୀ</div>
+        </div>
+        <div id="lang-check-en" style="width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px">&#10003;</div>
+      </div>
+      <div class="info-item" style="cursor:pointer" onclick="setLanguage('od')">
+        <div class="info-icon" id="lang-icon-od">
+          <span style="font-weight:700;font-size:14px;color:#2563eb" class="odia">ଓ</span>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px" class="odia">ଓଡ଼ିଆ</div>
+          <div style="font-size:12px;color:var(--text-secondary)">Odia</div>
+        </div>
+        <div id="lang-check-od" style="width:22px;height:22px;border-radius:50%;background:var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:12px">&#10003;</div>
+      </div>
+      <div class="info-item" style="cursor:pointer" onclick="setLanguage('both')">
+        <div class="info-icon" id="lang-icon-both">
+          <span style="font-weight:700;font-size:12px;color:#2563eb">EN+ଓ</span>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px">English + Odia</div>
+          <div style="font-size:12px;color:var(--text-secondary)">ଇଂରାଜୀ + ଓଡ଼ିଆ</div>
+        </div>
+        <div id="lang-check-both" style="width:22px;height:22px;border-radius:50%;background:var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:12px">&#10003;</div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid #16a34a">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:#16a34a">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10v10H4z"/><path d="M8 2v4M14 8h4M8 14v4M2 8h4"/></svg>
+        <span data-i18n="data_storage">Data &amp; Storage</span>
+      </h4>
+      <div class="info-item" style="cursor:pointer" onclick="clearSearchHistory()">
+        <div class="info-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--red-600)" stroke-width="2"><path d="M3 6h12M5 6V4a1 1 0 011-1h6a1 1 0 011 1v2M7 10v4M11 10v4" transform="scale(0.95)"/></svg>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px" data-i18n="clear_history">Clear Search History</div>
+          <div style="font-size:12px;color:var(--text-secondary)">Remove all recent search records</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid #9333ea">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:#9333ea">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="8"/><path d="M9 6v3M9 12h.01"/></svg>
+        About
+      </h4>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.7">
+        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)">
+          <span>App Version</span><strong style="color:var(--text)">1.0.0</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)">
+          <span>Data Source</span><strong style="color:var(--text)">Bhulekh / NIC</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)">
+          <span>Districts</span><strong style="color:var(--text)">30</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0">
+          <span>Last Updated</span><strong style="color:var(--text)">December 2026</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Interstitial Ad Overlay -->
+<!-- Download Preview Overlay -->
+<div class="download-preview-overlay" id="download-preview">
+  <div class="download-preview-header">
+    <span id="download-preview-title">Record Preview</span>
+    <button class="download-preview-close" onclick="closeDownloadPreview()">&times;</button>
+  </div>
+  <div class="download-preview-body" id="download-preview-body"></div>
+  <div class="download-preview-actions">
+    <button class="btn-preview-share" id="btn-share-download" onclick="shareDownload()">Share</button>
+    <button class="btn-preview-close" onclick="closeDownloadPreview()">Close</button>
+  </div>
+</div>
+
+<div class="interstitial-overlay" id="interstitial-overlay">
+  <div class="interstitial-box" style="background:#000">
+    <button class="interstitial-close" id="interstitial-close" onclick="closeInterstitial()">&times;</button>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:20px">
+      <img src="logo.webp" alt="Ad" style="width:72px;height:72px;border-radius:16px;margin-bottom:16px;box-shadow:0 2px 12px rgba(255,255,255,0.2)">
+      <div style="font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:24px">Advertisement</div>
+      <div class="ad-banner ad-banner-large" id="ad-interstitial" data-ad-unit="ca-app-pub-1607968585289432/5753032196" style="width:100%;max-width:360px;min-height:300px;background:#111;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid #333">
+        <span style="color:#666;font-size:14px">Ad Loading...</span>
+      </div>
+    </div>
+    <div class="interstitial-timer" id="interstitial-timer" style="padding:20px;color:#ccc;font-size:13px">Opening in <strong id="interstitial-countdown" style="color:#fff;font-size:18px">5</strong>s...</div>
+  </div>
+</div>
+
+<!-- Rewarded Ad Overlay -->
+<div class="interstitial-overlay" id="rewarded-overlay">
+  <div class="interstitial-box" style="background:#000">
+    <button class="interstitial-close" id="rewarded-close" onclick="closeRewarded()" style="display:flex">&times;</button>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:20px">
+      <img src="logo.webp" alt="Reward" style="width:72px;height:72px;border-radius:16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(255,255,255,0.2)">
+      <h4 style="font-size:17px;font-weight:700;margin-bottom:6px;color:#fff">Watch Ad for Premium Download</h4>
+      <p style="font-size:13px;color:#aaa;margin-bottom:20px">Watch a short ad to unlock high-quality download</p>
+      <div class="ad-banner ad-banner-large" id="ad-rewarded" data-ad-unit="ca-app-pub-1607968585289432/1155311631" style="width:100%;max-width:360px;min-height:300px;background:#111;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid #333">
+        <span style="color:#666;font-size:14px">Rewarded Ad Loading...</span>
+      </div>
+    </div>
+    <div style="padding:16px;width:100%;max-width:360px;margin:0 auto">
+      <button class="btn btn-primary" onclick="closeRewarded()" style="width:100%;padding:14px;font-size:15px;border-radius:12px">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-section="home" onclick="showSection('home')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+    <span data-i18n="nav_home">Home</span>
+  </button>
+  <button class="nav-item" data-section="search" onclick="showSection('search')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <span data-i18n="nav_search">Search</span>
+  </button>
+  <button class="nav-item" data-section="news" onclick="showSection('news')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2"/></svg>
+    <span data-i18n="nav_news">News</span>
+  </button>
+  <button class="nav-item" data-section="info" onclick="showSection('info')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <span data-i18n="nav_info">Info</span>
+  </button>
+  <button class="nav-item" data-section="settings" onclick="showSection('settings')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    <span data-i18n="nav_settings">Settings</span>
+  </button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script>
+// ============================================================
+// Odisha District > Tahasil > Village Data
+// ============================================================
+const DISTRICTS = {
+  "Angul": {
+    tahasils: ["Angul", "Athamallik", "Banarpal", "Chhendipada", "Kishorenagar", "Pallahara", "Talcher"],
+    villages: { "Angul": ["Angul","Bantala","Jarapada","Kulei","Purunagarh"], "Athamallik": ["Athamallik","Badamba","Kishoreprasad","Madhapur"], "Banarpal": ["Banarpal","Handapa","Kaniha","Talcher"], "Chhendipada": ["Chhendipada","Jharband","Kantamal"], "Kishorenagar": ["Kishorenagar","Rengali","Samal"], "Pallahara": ["Pallahara","Kanheipur","Kamakhyanagar"], "Talcher": ["Talcher","Nisha","Deulbera"] }
+  },
+  "Balangir": {
+    tahasils: ["Agalpur","Balangir","Bangomunda","Belpada","Gudvela","Khaprakhol","Loisingha","Muribahal","Patnagarh","Puintala","Saintala","Titilagarh","Tusura"],
+    villages: { "Balangir": ["Balangir","Deogaon","Larambha","Sahajbahal"], "Patnagarh": ["Patnagarh","Khaprakhol","Agalpur"], "Titilagarh": ["Titilagarh","Sindhekela","Tusura"], "Saintala": ["Saintala","Gudvela","Bangomunda"], "Loisingha": ["Loisingha","Belpada","Puintala"], "Muribahal": ["Muribahal","Turekela"], "Agalpur": ["Agalpur","Deogaon"], "Bangomunda": ["Bangomunda","Kegaon"], "Belpada": ["Belpada","Ghunsar"], "Gudvela": ["Gudvela","Chhatrapur"], "Khaprakhol": ["Khaprakhol","Kantabanji"], "Puintala": ["Puintala","Deogaon"], "Tusura": ["Tusura","Sindhol"] }
+  },
+  "Balasore": {
+    tahasils: ["Balasore","Baliapal","Bhograi","Jaleswar","Khaira","Nilgiri","Remuna","Simulia","Soro"],
+    villages: { "Balasore": ["Balasore","Bahanaga","Chandipur","Nilagiri"], "Jaleswar": ["Jaleswar","Bhograi","Suliapada"], "Soro": ["Soro","Oupada","Bahanaga"], "Nilgiri": ["Nilgiri","Raibania","Jaleshwar"], "Simulia": ["Simulia","Kamarda","Khaira"], "Baliapal": ["Baliapal","Chandbali","Bahanaga"], "Bhograi": ["Bhograi","Jaleswar"], "Khaira": ["Khaira","Bahanaga"], "Remuna": ["Remuna","Rasgovindpur"] }
+  },
+  "Bargarh": {
+    tahasils: ["Ambabhona","Attabira","Bargarh","Barpali","Bheden","Bijepur","Gaisilet","Jharbandh","Padampur","Paikmal","Sohela"],
+    villages: { "Bargarh": ["Bargarh","Bhatli","Bheden"], "Padampur": ["Padampur","Paikamal","Jharbandh"], "Barpali": ["Barpali","Sohela","Bijepur"], "Attabira": ["Attabira","Ambabhona"], "Ambabhona": ["Ambabhona","Deogaon"], "Bheden": ["Bheden","Gaisilet"], "Bijepur": ["Bijepur","Barpali"], "Gaisilet": ["Gaisilet","Bheden"], "Jharbandh": ["Jharbandh","Padampur"], "Paikmal": ["Paikmal","Padampur"], "Sohela": ["Sohela","Barpali"] }
+  },
+  "Bhadrak": {
+    tahasils: ["Basudevpur","Bhadrak","Bonth","Chandbali","Dhamnagar","Tihidi"],
+    villages: { "Bhadrak": ["Bhadrak","Dhamnagar","Bonth"], "Chandbali": ["Chandbali","Basudevpur","Tihidi"], "Dhamnagar": ["Dhamnagar","Bonth","Bhadrak"], "Basudevpur": ["Basudevpur","Chandbali"], "Bonth": ["Bonth","Bhadrak"], "Tihidi": ["Tihidi","Chandbali"] }
+  },
+  "Boudh": {
+    tahasils: ["Boudh","Harbhanga","Kantamal"],
+    villages: { "Boudh": ["Boudh","Baunsuni","Purunakatak"], "Harbhanga": ["Harbhanga","Manamunda"], "Kantamal": ["Kantamal","Ghantapada"] }
+  },
+  "Cuttack": {
+    tahasils: ["Athagarh","Banki","Baramba","Cuttack Sadar","Dampara","Narsinghpur","Niali","Salepur","Tangi-Choudwar"],
+    villages: { "Cuttack Sadar": ["Cuttack","Choudwar","Jagatpur","Niali"], "Athagarh": ["Athagarh","Tigiria","Baramba"], "Banki": ["Banki","Dampara","Narsinghpur"], "Salepur": ["Salepur","Mahanga","Nischintakoili"], "Baramba": ["Baramba","Athagarh"], "Dampara": ["Dampara","Banki"], "Narsinghpur": ["Narsinghpur","Banki"], "Niali": ["Niali","Salepur"], "Tangi-Choudwar": ["Tangi","Choudwar","Jagatpur"] }
+  },
+  "Deogarh": {
+    tahasils: ["Barkote","Deogarh","Reamal"],
+    villages: { "Deogarh": ["Deogarh","Kundheigola","Tileibani"], "Barkote": ["Barkote","Riamal"], "Reamal": ["Reamal","Barkote"] }
+  },
+  "Dhenkanal": {
+    tahasils: ["Bhuban","Dhenkanal Sadar","Gondia","Hindol","Kamakhyanagar","Kankadahad","Odapada","Parjang"],
+    villages: { "Dhenkanal Sadar": ["Dhenkanal","Sadangi","Rasol"], "Hindol": ["Hindol","Kankadahad","Parjang"], "Kamakhyanagar": ["Kamakhyanagar","Gondia"], "Bhuban": ["Bhuban","Dhenkanal"], "Gondia": ["Gondia","Kamakhyanagar"], "Kankadahad": ["Kankadahad","Hindol"], "Odapada": ["Odapada","Dhenkanal"], "Parjang": ["Parjang","Hindol"] }
+  },
+  "Gajapati": {
+    tahasils: ["Gosani","Gumma","Kasinagar","Mohana","Nuagada","Paralakhemundi","Rayagada (Gaj)","Serango"],
+    villages: { "Paralakhemundi": ["Paralakhemundi","Kashinagar","Mohana"], "Mohana": ["Mohana","Nuagada","Serango"], "Gosani": ["Gosani","Gumma"], "Gumma": ["Gumma","Gosani"], "Kasinagar": ["Kasinagar","Paralakhemundi"], "Nuagada": ["Nuagada","Mohana"], "Rayagada (Gaj)": ["Rayagada","Mohana"], "Serango": ["Serango","Mohana"] }
+  },
+  "Ganjam": {
+    tahasils: ["Aska","Bellaguntha","Berhampur","Bhanjanagar","Buguda","Chatrapur","Chikiti","Dharakote","Digapahandi","Ganjam","Hinjilicut","Kabisuryanagar","Khallikote","Kodala","Polasara","Purusottampur","Rambha","Sanakhemundi","Sheragada","Sorada","Surangi"],
+    villages: { "Berhampur": ["Berhampur","Gopalpur","Chhatrapur"], "Chatrapur": ["Chatrapur","Rambha","Khallikote"], "Aska": ["Aska","Surangi","Polasara"], "Hinjilicut": ["Hinjilicut","Sheragada","Kodala"], "Bhanjanagar": ["Bhanjanagar","Bellaguntha","Buguda"], "Bellaguntha": ["Bellaguntha","Bhanjanagar"], "Buguda": ["Buguda","Bhanjanagar"], "Chikiti": ["Chikiti","Digapahandi"], "Dharakote": ["Dharakote","Hinjilicut"], "Digapahandi": ["Digapahandi","Chikiti"], "Ganjam": ["Ganjam","Chatrapur"], "Kabisuryanagar": ["Kabisuryanagar","Kodala"], "Khallikote": ["Khallikote","Rambha"], "Kodala": ["Kodala","Hinjilicut"], "Polasara": ["Polasara","Aska"], "Purusottampur": ["Purusottampur","Hinjilicut"], "Rambha": ["Rambha","Khallikote"], "Sanakhemundi": ["Sanakhemundi","Khallikote"], "Sheragada": ["Sheragada","Hinjilicut"], "Sorada": ["Sorada","Aska"], "Surangi": ["Surangi","Aska"] }
+  },
+  "Jagatsinghpur": {
+    tahasils: ["Balikuda","Biridi","Erasama","Jagatsinghpur","Kujang","Naugaon","Raghunathpur","Tirtol"],
+    villages: { "Jagatsinghpur": ["Jagatsinghpur","Naugaon","Kujang"], "Kujang": ["Kujang","Paradip","Erasama"], "Tirtol": ["Tirtol","Balikuda","Biridi"], "Balikuda": ["Balikuda","Tirtol"], "Biridi": ["Biridi","Tirtol"], "Erasama": ["Erasama","Kujang"], "Naugaon": ["Naugaon","Jagatsinghpur"], "Raghunathpur": ["Raghunathpur","Jagatsinghpur"] }
+  },
+  "Jajpur": {
+    tahasils: ["Bari","Binjharpur","Dasarathpur","Dharmasala","Jajpur","Koraigad","Rasulpur","Sukinda"],
+    villages: { "Jajpur": ["Jajpur","Jajpur Road","Bari"], "Dharmasala": ["Dharmasala","Dasarathpur","Binjharpur"], "Sukinda": ["Sukinda","Koraigad","Danagadi"], "Bari": ["Bari","Jajpur"], "Binjharpur": ["Binjharpur","Dharmasala"], "Dasarathpur": ["Dasarathpur","Dharmasala"], "Koraigad": ["Koraigad","Sukinda"], "Rasulpur": ["Rasulpur","Jajpur"] }
+  },
+  "Jharsuguda": {
+    tahasils: ["Jharsuguda","Kirmira","Kolabira","Laikera","Lakhanpur"],
+    villages: { "Jharsuguda": ["Jharsuguda","Belpahar","Brajrajnagar"], "Lakhanpur": ["Lakhanpur","Kirmira","Kolabira"], "Kirmira": ["Kirmira","Lakhanpur"], "Kolabira": ["Kolabira","Lakhanpur"], "Laikera": ["Laikera","Jharsuguda"] }
+  },
+  "Kalahandi": {
+    tahasils: ["Bhawanipatna","Dharamgarh","Jaipatna","Junagarh","Karlamunda","Kesinga","Kokasara","Lanjigarh","Madanpur Rampur","Narla","Thuamulrampur"],
+    villages: { "Bhawanipatna": ["Bhawanipatna","Kesinga","Narla"], "Junagarh": ["Junagarh","Dharamgarh","Kokasara"], "Dharamgarh": ["Dharamgarh","Junagarh"], "Jaipatna": ["Jaipatna","Bhawanipatna"], "Karlamunda": ["Karlamunda","Dharamgarh"], "Kesinga": ["Kesinga","Bhawanipatna"], "Kokasara": ["Kokasara","Junagarh"], "Lanjigarh": ["Lanjigarh","Bhawanipatna"], "Madanpur Rampur": ["Madanpur Rampur","Thuamulrampur"], "Narla": ["Narla","Bhawanipatna"], "Thuamulrampur": ["Thuamulrampur","Madanpur Rampur"] }
+  },
+  "Kandhamal": {
+    tahasils: ["Baliguda","Daringbadi","G. Udayagiri","K. Nuagaon","Khajuripada","Phiringia","Phulbani","Raikia","Tikabali","Tumudibandha"],
+    villages: { "Phulbani": ["Phulbani","Khajuripada","K. Nuagaon"], "Baliguda": ["Baliguda","G. Udayagiri","Daringbadi"], "Daringbadi": ["Daringbadi","Baliguda"], "G. Udayagiri": ["G. Udayagiri","Baliguda"], "K. Nuagaon": ["K. Nuagaon","Phulbani"], "Khajuripada": ["Khajuripada","Phulbani"], "Phiringia": ["Phiringia","Phulbani"], "Raikia": ["Raikia","Phulbani"], "Tikabali": ["Tikabali","Phulbani"], "Tumudibandha": ["Tumudibandha","Baliguda"] }
+  },
+  "Kendrapara": {
+    tahasils: ["Aul","Derabish","Garadpur","Kendrapara","Marsaghai","Mahakalapada","Pattamundai","Rajkanika","Rajnagar"],
+    villages: { "Kendrapara": ["Kendrapara","Marshaghai","Pattamundai"], "Pattamundai": ["Pattamundai","Aul","Rajnagar"], "Rajnagar": ["Rajnagar","Bhitarkanika","Mahakalapada"], "Aul": ["Aul","Pattamundai"], "Derabish": ["Derabish","Kendrapara"], "Garadpur": ["Garadpur","Kendrapara"], "Marsaghai": ["Marsaghai","Kendrapara"], "Mahakalapada": ["Mahakalapada","Rajnagar"], "Rajkanika": ["Rajkanika","Pattamundai"] }
+  },
+  "Kendujhar": {
+    tahasils: ["Anandapur","Champua","Ghasipura","Ghatgaon","Harichandanpur","Joda","Kendujhar Sadar","Patna","Saharpada","Telkoi"],
+    villages: { "Kendujhar Sadar": ["Kendujhar","Ghatgaon","Saharpada"], "Joda": ["Joda","Champua","Barbil"], "Anandapur": ["Anandapur","Ghasipura","Harichandanpur"], "Champua": ["Champua","Joda"], "Ghasipura": ["Ghasipura","Anandapur"], "Ghatgaon": ["Ghatgaon","Kendujhar"], "Harichandanpur": ["Harichandanpur","Anandapur"], "Patna": ["Patna","Kendujhar"], "Saharpada": ["Saharpada","Kendujhar"], "Telkoi": ["Telkoi","Kendujhar"] }
+  },
+  "Khordha": {
+    tahasils: ["Balianta","Balipatna","Begunia","Bhubaneswar","Bolagarh","Chilika","Jatni","Khordha","Tangi"],
+    villages: { "Bhubaneswar": ["Bhubaneswar","Chandrasekharpur","Patia","Saheed Nagar"], "Khordha": ["Khordha","Jatni","Tangi"], "Jatni": ["Jatni","Khordha","Balianta"], "Balianta": ["Balianta","Bhubaneswar"], "Balipatna": ["Balipatna","Bhubaneswar"], "Begunia": ["Begunia","Bolagarh"], "Bolagarh": ["Bolagarh","Begunia"], "Chilika": ["Chilika","Khordha"], "Tangi": ["Tangi","Khordha"] }
+  },
+  "Koraput": {
+    tahasils: ["Boipariguda","Borigumma","Dasmantpur","Jeypore","Koraput","Kotpad","Laxmipur","Nandapur","Pottangi","Semiliguda"],
+    villages: { "Koraput": ["Koraput","Semiliguda","Laxmipur"], "Jeypore": ["Jeypore","Borigumma","Kotpad"], "Boipariguda": ["Boipariguda","Jeypore"], "Borigumma": ["Borigumma","Jeypore"], "Dasmantpur": ["Dasmantpur","Koraput"], "Kotpad": ["Kotpad","Jeypore"], "Laxmipur": ["Laxmipur","Koraput"], "Nandapur": ["Nandapur","Koraput"], "Pottangi": ["Pottangi","Koraput"], "Semiliguda": ["Semiliguda","Koraput"] }
+  },
+  "Malkangiri": {
+    tahasils: ["Kalimela","Khairaput","Korukonda","Kudumulguma","Malkangiri","Mathili","Podia"],
+    villages: { "Malkangiri": ["Malkangiri","Mathili","Kalimela"], "Kalimela": ["Kalimela","Malkangiri"], "Khairaput": ["Khairaput","Malkangiri"], "Korukonda": ["Korukonda","Malkangiri"], "Kudumulguma": ["Kudumulguma","Malkangiri"], "Mathili": ["Mathili","Malkangiri"], "Podia": ["Podia","Malkangiri"] }
+  },
+  "Mayurbhanj": {
+    tahasils: ["Badasahi","Bangriposi","Baripada","Betanoti","Bijatala","Bisoi","Gopabandhu Nagar","Jashipur","Karanjia","Khunta","Kuliana","Morada","Rairangpur","Rasgovindpur","Samakhunta","Saraskana","Suliapada","Thakurmunda","Tiring","Udala"],
+    villages: { "Baripada": ["Baripada","Betanoti","Kuliana"], "Rairangpur": ["Rairangpur","Bangriposi","Tiring"], "Karanjia": ["Karanjia","Jashipur","Thakurmunda"], "Udala": ["Udala","Badasahi","Rasgovindpur"], "Badasahi": ["Badasahi","Udala"], "Bangriposi": ["Bangriposi","Rairangpur"], "Betanoti": ["Betanoti","Baripada"], "Bijatala": ["Bijatala","Karanjia"], "Bisoi": ["Bisoi","Rairangpur"], "Gopabandhu Nagar": ["Gopabandhu Nagar","Baripada"], "Jashipur": ["Jashipur","Karanjia"], "Khunta": ["Khunta","Rairangpur"], "Kuliana": ["Kuliana","Baripada"], "Morada": ["Morada","Baripada"], "Rasgovindpur": ["Rasgovindpur","Udala"], "Samakhunta": ["Samakhunta","Rairangpur"], "Saraskana": ["Saraskana","Rairangpur"], "Suliapada": ["Suliapada","Baripada"], "Thakurmunda": ["Thakurmunda","Karanjia"], "Tiring": ["Tiring","Rairangpur"] }
+  },
+  "Nabarangpur": {
+    tahasils: ["Chandahandi","Dabugaon","Jharigan","Kodinga","Kosagumuda","Nabarangpur","Nandahandi","Papadahandi","Raighar","Tentulikhunti","Umerkote"],
+    villages: { "Nabarangpur": ["Nabarangpur","Papadahandi","Umerkote"], "Umerkote": ["Umerkote","Raighar","Jharigan"], "Chandahandi": ["Chandahandi","Nabarangpur"], "Dabugaon": ["Dabugaon","Nabarangpur"], "Jharigan": ["Jharigan","Umerkote"], "Kodinga": ["Kodinga","Nabarangpur"], "Kosagumuda": ["Kosagumuda","Nabarangpur"], "Nandahandi": ["Nandahandi","Nabarangpur"], "Papadahandi": ["Papadahandi","Nabarangpur"], "Raighar": ["Raighar","Umerkote"], "Tentulikhunti": ["Tentulikhunti","Nabarangpur"] }
+  },
+  "Nayagarh": {
+    tahasils: ["Daspalla","Gania","Khandapada","Nayagarh","Nuagaon","Odagaon","Ranpur"],
+    villages: { "Nayagarh": ["Nayagarh","Khandapada","Odagaon"], "Ranpur": ["Ranpur","Daspalla","Gania"], "Daspalla": ["Daspalla","Ranpur"], "Gania": ["Gania","Ranpur"], "Khandapada": ["Khandapada","Nayagarh"], "Nuagaon": ["Nuagaon","Nayagarh"], "Odagaon": ["Odagaon","Nayagarh"] }
+  },
+  "Nuapada": {
+    tahasils: ["Boden","Khariar","Komna","Nuapada","Sinapali"],
+    villages: { "Nuapada": ["Nuapada","Komna","Sinapali"], "Khariar": ["Khariar","Boden"], "Boden": ["Boden","Khariar"], "Komna": ["Komna","Nuapada"], "Sinapali": ["Sinapali","Nuapada"] }
+  },
+  "Puri": {
+    tahasils: ["Astaranga","Brahmagiri","Delang","Gop","Kakatpur","Kanas","Krushnaprasad","Nimapara","Pipili","Puri Sadar","Satyabadi"],
+    villages: { "Puri Sadar": ["Puri","Brahmagiri","Satyabadi"], "Nimapara": ["Nimapara","Pipili","Delang"], "Kakatpur": ["Kakatpur","Astaranga","Gop"], "Astaranga": ["Astaranga","Kakatpur"], "Brahmagiri": ["Brahmagiri","Puri"], "Delang": ["Delang","Nimapara"], "Gop": ["Gop","Kakatpur"], "Kanas": ["Kanas","Puri"], "Krushnaprasad": ["Krushnaprasad","Puri"], "Pipili": ["Pipili","Nimapara"], "Satyabadi": ["Satyabadi","Puri"] }
+  },
+  "Rayagada": {
+    tahasils: ["Bissamcuttack","Chandrapur","Gudari","Gunupur","Kashipur","Kolnara","Muniguda","Padampur (Ray)","Rayagada","Ramanaguda"],
+    villages: { "Rayagada": ["Rayagada","Muniguda","Kolnara"], "Gunupur": ["Gunupur","Gudari","Padampur"], "Bissamcuttack": ["Bissamcuttack","Rayagada"], "Chandrapur": ["Chandrapur","Rayagada"], "Gudari": ["Gudari","Gunupur"], "Kashipur": ["Kashipur","Rayagada"], "Kolnara": ["Kolnara","Rayagada"], "Muniguda": ["Muniguda","Rayagada"], "Padampur (Ray)": ["Padampur","Gunupur"], "Ramanaguda": ["Ramanaguda","Rayagada"] }
+  },
+  "Sambalpur": {
+    tahasils: ["Bamra","Dhankauda","Jamankira","Jujumura","Kuchinda","Maneswar","Naktideula","Rairakhol","Rengali","Sambalpur"],
+    villages: { "Sambalpur": ["Sambalpur","Hirakud","Burla","Maneswar"], "Kuchinda": ["Kuchinda","Naktideula","Jamankira"], "Rairakhol": ["Rairakhol","Bamra","Naktideula"], "Bamra": ["Bamra","Rairakhol"], "Dhankauda": ["Dhankauda","Sambalpur"], "Jamankira": ["Jamankira","Kuchinda"], "Jujumura": ["Jujumura","Sambalpur"], "Maneswar": ["Maneswar","Sambalpur"], "Naktideula": ["Naktideula","Kuchinda"], "Rengali": ["Rengali","Sambalpur"] }
+  },
+  "Subarnapur": {
+    tahasils: ["Binka","Birmaharajpur","Dunguripali","Sonepur","Tarbha","Ullunda"],
+    villages: { "Sonepur": ["Sonepur","Binka","Tarbha"], "Birmaharajpur": ["Birmaharajpur","Dunguripali","Ullunda"], "Binka": ["Binka","Sonepur"], "Dunguripali": ["Dunguripali","Birmaharajpur"], "Tarbha": ["Tarbha","Sonepur"], "Ullunda": ["Ullunda","Birmaharajpur"] }
+  },
+  "Sundargarh": {
+    tahasils: ["Balisankara","Bargaon","Bisra","Bonai","Gurundia","Hemgir","Koida","Kuanrmunda","Lahunipada","Lathikata","Lephripara","Nuagaon","Rajgangpur","Rourkela","Subdega","Sundargarh","Tangarpali"],
+    villages: { "Rourkela": ["Rourkela","Bisra","Lathikata","Rajgangpur"], "Sundargarh": ["Sundargarh","Subdega","Balisankara"], "Bonai": ["Bonai","Gurundia","Lahunipada"], "Balisankara": ["Balisankara","Sundargarh"], "Bargaon": ["Bargaon","Sundargarh"], "Bisra": ["Bisra","Rourkela"], "Gurundia": ["Gurundia","Bonai"], "Hemgir": ["Hemgir","Rourkela"], "Koida": ["Koida","Bonai"], "Kuanrmunda": ["Kuanrmunda","Rourkela"], "Lahunipada": ["Lahunipada","Bonai"], "Lathikata": ["Lathikata","Rourkela"], "Lephripara": ["Lephripara","Sundargarh"], "Nuagaon": ["Nuagaon","Sundargarh"], "Rajgangpur": ["Rajgangpur","Rourkela"], "Subdega": ["Subdega","Sundargarh"], "Tangarpali": ["Tangarpali","Rourkela"] }
+  }
+};
+
+// ============================================================
+// News Data (curated sample with real categories)
+// ============================================================
+const NEWS_DATA = [
+  { title: "Odisha Government Announces Enhanced KALIA Scheme Benefits for Small Farmers", cat: "scheme", source: "Odisha Bytes", time: "2 hours ago", icon: "🌾" },
+  { title: "Paddy MSP Increased to Rs 2,300 Per Quintal for Kharif Season 2026-27", cat: "price", source: "The New Indian Express", time: "4 hours ago", icon: "💰" },
+  { title: "IMD Predicts Heavy Rainfall in Western Odisha Districts, Farmers Advised Caution", cat: "weather", source: "India Today", time: "5 hours ago", icon: "🌧️" },
+  { title: "Odisha Launches Drone-Based Crop Monitoring in 10 Districts Under Smart Agriculture", cat: "tech", source: "Economic Times", time: "6 hours ago", icon: "🤖" },
+  { title: "CM Approves Rs 500 Crore Package for Drought-Affected Farmers in Kalahandi and Nuapada", cat: "scheme", source: "Hindustan Times", time: "8 hours ago", icon: "🏛️" },
+  { title: "Millet Mission Odisha: Over 2 Lakh Farmers Enrolled for Ragi and Bajra Cultivation", cat: "scheme", source: "NDTV", time: "10 hours ago", icon: "🌿" },
+  { title: "Wholesale Vegetable Prices Drop 15% in Bhubaneswar Mandis After Good Harvest", cat: "price", source: "Sambad", time: "12 hours ago", icon: "🥕" },
+  { title: "Cyclone Warning: Bay of Bengal Low Pressure May Impact Coastal Odisha Farmlands", cat: "weather", source: "The Hindu", time: "14 hours ago", icon: "🌀" },
+  { title: "Solar-Powered Irrigation Pumps Distributed to 50,000 Farmers Under PM-KUSUM", cat: "tech", source: "Business Standard", time: "16 hours ago", icon: "☀️" },
+  { title: "Odisha Organic Farming Policy: 30% Subsidy on Organic Inputs for Registered Farmers", cat: "scheme", source: "Pragativadi", time: "18 hours ago", icon: "🌱" },
+  { title: "Cotton Prices Surge in Bargarh, Farmers Optimistic About Winter Crop Returns", cat: "price", source: "Financial Express", time: "1 day ago", icon: "📈" },
+  { title: "AI-Based Soil Testing Kiosks Launched in Kendrapara and Jagatsinghpur Districts", cat: "tech", source: "India Today", time: "1 day ago", icon: "🔬" },
+  { title: "Winter Forecast: Mild Cold Wave Expected in Northern Odisha, Good for Wheat Cultivation", cat: "weather", source: "Skymet Weather", time: "1 day ago", icon: "❄️" },
+  { title: "FPO Network in Odisha Crosses 1,200 Mark, Boosting Farmer Collectives' Market Access", cat: "scheme", source: "The Pioneer", time: "2 days ago", icon: "🤝" },
+  { title: "New Crop Insurance Portal Simplifies Claims for Odisha Farmers Under PMFBY", cat: "tech", source: "LiveMint", time: "2 days ago", icon: "🛡️" }
+];
+
+// ============================================================
+// App State
+// ============================================================
+let currentSection = 'home';
+let currentSearchTab = 'khata';
+let currentNewsFilter = 'all';
+
+// ============================================================
+// Navigation
+// ============================================================
+function showSection(name) {
+  if (name === 'results') {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-results').classList.add('active');
+    return;
+  }
+  currentSection = name;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.section === name);
+  });
+  document.querySelector('.main-content').scrollTop = 0;
+}
+
+// ============================================================
+// Search Tab
+// ============================================================
+function setSearchTab(tab) {
+  currentSearchTab = tab;
+  document.querySelectorAll('.search-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === tab);
+  });
+  document.getElementById('fg-khata').style.display = tab === 'khata' ? 'block' : 'none';
+  document.getElementById('fg-plot').style.display = tab === 'plot' ? 'block' : 'none';
+  document.getElementById('fg-tenant').style.display = tab === 'tenant' ? 'block' : 'none';
+}
+
+// ============================================================
+// Cascading Dropdowns
+// ============================================================
+function populateDistricts() {
+  const sel = document.getElementById('sel-district');
+  Object.keys(DISTRICTS).sort().forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d;
+    opt.textContent = d;
+    sel.appendChild(opt);
+  });
+}
+
+function onDistrictChange() {
+  const dist = document.getElementById('sel-district').value;
+  const tSel = document.getElementById('sel-tahasil');
+  const vSel = document.getElementById('sel-village');
+  tSel.innerHTML = '<option value="">' + (translations[currentLang] || translations.en).select_tahasil + '</option>';
+  vSel.innerHTML = '<option value="">' + (translations[currentLang] || translations.en).select_village + '</option>';
+  vSel.disabled = true;
+
+  if (!dist) { tSel.disabled = true; return; }
+  tSel.disabled = false;
+  DISTRICTS[dist].tahasils.sort().forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t;
+    opt.textContent = t;
+    tSel.appendChild(opt);
+  });
+}
+
+function onTahasilChange() {
+  const dist = document.getElementById('sel-district').value;
+  const tah = document.getElementById('sel-tahasil').value;
+  const vSel = document.getElementById('sel-village');
+  vSel.innerHTML = '<option value="">' + (translations[currentLang] || translations.en).select_village + '</option>';
+
+  if (!tah || !dist) { vSel.disabled = true; return; }
+  vSel.disabled = false;
+  const villages = (DISTRICTS[dist].villages[tah] || []).sort();
+  villages.forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v;
+    opt.textContent = v;
+    vSel.appendChild(opt);
+  });
+}
+
+// ============================================================
+// Search & Demo Results
+// ============================================================
+function doSearch() {
+  const errEl = document.getElementById('search-error');
+  errEl.style.display = 'none';
+
+  const district = document.getElementById('sel-district').value;
+  const tahasil = document.getElementById('sel-tahasil').value;
+  const village = document.getElementById('sel-village').value;
+
+  if (!district) { showError('Please select a district.'); return; }
+  if (!tahasil) { showError('Please select a tahasil.'); return; }
+  if (!village) { showError('Please select a village.'); return; }
+
+  let searchVal = '';
+  if (currentSearchTab === 'khata') {
+    searchVal = document.getElementById('inp-khata').value.trim();
+    if (!searchVal) { showError('Please enter a Khata number.'); return; }
+  } else if (currentSearchTab === 'plot') {
+    searchVal = document.getElementById('inp-plot').value.trim();
+    if (!searchVal) { showError('Please enter a Plot number.'); return; }
+  } else {
+    searchVal = document.getElementById('inp-tenant').value.trim();
+    if (!searchVal) { showError('Please enter a tenant name.'); return; }
+  }
+
+  // Show loading
+  const btn = document.getElementById('btn-search');
+  const btnText = document.getElementById('btn-search-text');
+  const spinner = document.getElementById('btn-search-spinner');
+  btn.disabled = true;
+  btnText.style.display = 'none';
+  spinner.style.display = 'block';
+
+  setTimeout(() => {
+    btn.disabled = false;
+    btnText.style.display = 'inline';
+    spinner.style.display = 'none';
+    showResults(district, tahasil, village, searchVal);
+  }, 1200);
+}
+
+function showError(msg) {
+  const errEl = document.getElementById('search-error');
+  errEl.textContent = msg;
+  errEl.style.display = 'block';
+}
+
+function showResults(district, tahasil, village, searchVal) {
+  // Show interstitial ad before displaying results
+  AdManager.showInterstitial();
+
+  const landTypes = ['Homestead','Agricultural','Irrigated','Non-irrigated','Kissam Abadi','Kissam Rakhit','Kissam Jungle','Kissam Nadi'];
+  const kissamOdia = ['ଘରବାରୀ','ଚାଷ','ଜଳସେଚିତ','ଅଜଳସେଚିତ','କିସମ ଆବାଦୀ','କିସମ ରକ୍ଷିତ','କିସମ ଜଙ୍ଗଲ','କିସମ ନଦୀ'];
+  const idx = Math.floor(Math.random() * landTypes.length);
+  const kissam = landTypes[idx];
+  const kissamOd = kissamOdia[idx];
+  const area = (Math.random() * 5 + 0.1).toFixed(3);
+  const areaHa = (parseFloat(area) * 0.4047).toFixed(3);
+  const tenantNames = ['Ramesh Sahoo','Bijay Kumar Nayak','Pradeep Mohanty','Sarat Chandra Pradhan','Hemanta Behera','Gitanjali Patra','Subash Chandra Jena','Basant Kumar Dash'];
+  const tenantOdia = ['ରମେଶ ସାହୁ','ବିଜୟ କୁମାର ନାୟକ','ପ୍ରଦୀପ ମହାନ୍ତି','ସରତ ଚନ୍ଦ୍ର ପ୍ରଧାନ','ହେମନ୍ତ ବେହେରା','ଗୀତାଞ୍ଜଳି ପାତ୍ର','ସୁଭାଷ ଚନ୍ଦ୍ର ଜେନା','ବସନ୍ତ କୁମାର ଦାସ'];
+  const tIdx = Math.floor(Math.random() * tenantNames.length);
+  const tenant = tenantNames[tIdx];
+  const tenantOd = tenantOdia[tIdx];
+  const fatherNames = ['Late Hari Sahoo','Narayan Nayak','Govind Mohanty','Braja Pradhan','Deba Behera','Krushna Patra','Ramchandra Jena','Pitambar Dash'];
+  const fatherOdia = ['ସ୍ଵ. ହରି ସାହୁ','ନାରାୟଣ ନାୟକ','ଗୋବିନ୍ଦ ମହାନ୍ତି','ବ୍ରଜ ପ୍ରଧାନ','ଦେବ ବେହେରା','କୃଷ୍ଣ ପାତ୍ର','ରାମଚନ୍ଦ୍ର ଜେନା','ପିତାମ୍ବର ଦାସ'];
+  const father = fatherNames[tIdx];
+  const fatherOd = fatherOdia[tIdx];
+  const khataNo = currentSearchTab === 'khata' ? searchVal : String(Math.floor(Math.random() * 500) + 1);
+  const plotNo = currentSearchTab === 'plot' ? searchVal : String(Math.floor(Math.random() * 1000) + 1);
+  const thanaNo = Math.floor(Math.random() * 50) + 1;
+  const tahasilNo = Math.floor(Math.random() * 300) + 100;
+  const dateNow = new Date();
+  const dateStr = dateNow.toLocaleDateString('en-IN');
+  const timeStr = dateNow.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+  const dlBar = document.getElementById('download-bar-container');
+  dlBar.innerHTML = `
+    <div class="download-bar">
+      <button class="btn-download btn-download-pdf" onclick="downloadPDF()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2z"/><path d="M14 2v4h4M8 13h4M8 9h4M8 5h1"/></svg>
+        PDF
+      </button>
+      <button class="btn-download btn-download-png" onclick="downloadPNG()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="6" cy="6" r="1.5"/><path d="M14 10l-3-3L4 14"/></svg>
+        PNG
+      </button>
+      <button class="btn-download btn-download-print" onclick="printRecord()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4V1h8v3M4 11H2V6h12v5h-2"/><rect x="4" y="9" width="8" height="5"/></svg>
+        Print
+      </button>
+    </div>
+  `;
+
+  const refNo = 'OD' + district.slice(0,3).toUpperCase() + '-' + tahasilNo + '-' + khataNo + '/' + plotNo;
+  const container = document.getElementById('results-container');
+  container.innerHTML = `
+    <div class="ror-document" id="ror-record">
+      <div class="ror-doc-header">
+        <div class="ror-bhulekh-banner">
+          <div class="ror-emblem">☸</div>
+          <div>
+            <div class="ror-bhulekh-title">
+              <span class="b-blue">B</span><span class="b-red">H</span><span class="b-green">U</span><span class="b-orange">L</span><span class="b-blue">E</span><span class="b-red">K</span><span class="b-green">H</span>
+            </div>
+            <div class="ror-bhulekh-sub">LAND RECORDS WEB PORTAL OF ODISHA</div>
+          </div>
+        </div>
+      </div>
+      <div class="ror-doc-body">
+        <div class="ror-title">ଖତିୟାନ</div>
+
+        <div class="ror-meta-grid">
+          <div class="ror-meta-left">
+            ପରିଚିତି - ${thanaNo}<br>
+            ଚମ୍ ନଂ - ${tahasilNo}<br>
+            ପରିକ୍ଷେତ୍ର - ${plotNo}
+          </div>
+          <div class="ror-meta-mid">
+            ମୌଜା : ${village}<br>
+            ଅତା : ${tahasil}<br>
+            ଥାନା ନମ୍ବ : ${thanaNo}
+          </div>
+          <div class="ror-meta-right">
+            ତହସିଲ : ${tahasil}<br>
+            ତହସିଲ ନମ୍ବର : ${tahasilNo}<br>
+            ଜିଲ୍ଲା : ${district}
+          </div>
+        </div>
+
+        <div class="ror-table-wrap">
+        <table class="ror-table">
+          <tr>
+            <th class="hdr-red">୧) ଜମିଦାରଙ୍କ ଭୂମି ନାମ</th>
+            <th class="hdr-green">୨) ରାୟତଙ୍କ ନାମ ଓ ସେମାନେ ବା ଜମିଦାରଙ୍କ ଭୂମି ନାମ</th>
+            <th class="hdr-blue">୩) ପ୍ରଜା ନାମ, ପିତାର ନାମ, ଜାତି ଓ ବାସସ୍ଥାନ</th>
+          </tr>
+          <tr>
+            <td>${khataNo}/${plotNo}</td>
+            <td>ଓଡ଼ିଶା ସରକାର ସେଟଲମେଣ୍ଟ ଖତିୟାନ ନମ୍ବର - ${khataNo}</td>
+            <td>${currentSearchTab === 'tenant' ? searchVal : tenantOd} ପୁ. ନାଂ: ${fatherOd} ବା: ${village}</td>
+          </tr>
+        </table>
+        </div>
+
+        <div class="ror-table-wrap">
+        <table class="ror-table">
+          <tr>
+            <th class="hdr-red">୪) ଅଡ</th>
+            <th class="hdr-green" colspan="5">୫) ଭେସ</th>
+          </tr>
+          <tr>
+            <th></th>
+            <th class="hdr-blue">ନନ୍ନ</th>
+            <th class="hdr-blue">କାର୍ଯ</th>
+            <th class="hdr-blue">ମେୟ</th>
+            <th class="hdr-blue">ଜିଲ୍ଲା ଉପଖଣ୍ଡ ମେଉଁ ଆଦି ଯାତ୍</th>
+            <th class="hdr-red">ମୋଟ</th>
+          </tr>
+          <tr>
+            <td style="font-weight:600">${kissamOd}</td>
+            <td style="text-align:center">${area}</td>
+            <td style="text-align:center">${(parseFloat(area)*0.8).toFixed(2)}</td>
+            <td style="text-align:center">0.00</td>
+            <td style="text-align:center">0.00</td>
+            <td style="text-align:center;font-weight:700">${(parseFloat(area)*1.8).toFixed(2)}</td>
+          </tr>
+        </table>
+        </div>
+
+        <div class="ror-table-wrap">
+        <table class="ror-table">
+          <tr>
+            <th class="hdr-red">୬) ଦିସେଶ ସମ୍ପର୍କନ ଅଧି ଦିନ ଯାତ୍</th>
+          </tr>
+          <tr>
+            <td>ସାଧାରଣ ଆହାର କେନ୍ଦ୍ର ଆଇନ ନମ୍ବର 34/2014 ରେ ସ୍ଵତନ୍ତ୍ର ତ୍ରୁଟି ଖାତା ନମ୍ବର ${khataNo} ରେ ସ୍ଥାୟୀ ଭାବରେ ରେକର୍ଡ ହୋଇଅଛି ।</td>
+          </tr>
+        </table>
+        </div>
+
+        <div class="ror-stamp">BLANK SPACE FOR STAMPING</div>
+
+        <div style="font-size:11px;font-family:'Noto Sans Oriya','Noto Sans',sans-serif;margin-bottom:8px">
+          <div>ଯନ୍ତିମ ପ୍ରକାଶନ ତାରିଖ :</div>
+          <div>ଶେଷ ଧାରୀ ତାରିଖ :</div>
+        </div>
+
+        <!-- Part 2: Plot Details Table (like gov site bottom section) -->
+        <div class="ror-table-wrap">
+        <table class="ror-table">
+          <tr>
+            <th class="hdr-blue" colspan="3">ଜମିଦାରଙ୍କ ଭୂମି ନଂ : ${khataNo}/${plotNo}</th>
+            <th class="hdr-green" colspan="3">ମୌଜା : ${village}</th>
+            <th class="hdr-red" colspan="3">ଜିଲ୍ଲା : ${district}</th>
+          </tr>
+          <tr>
+            <th class="hdr-blue">ନନ୍ନ ନାମ</th>
+            <th class="hdr-blue">ନନ ଭୂକ ସୋସା ସ୍ଵଳ ଭୂମ</th>
+            <th class="hdr-blue">ନନ ଭୂକ ସୋସା ନୂତ୍ନ ଭୂମ</th>
+            <th class="hdr-green">ନିୟାମୟ ନିର୍ଦ୍ଧାରିତ ବିବରଣୀ ଓ ଦୋଟି</th>
+            <th class="hdr-red" colspan="2">ରକବା</th>
+            <th class="hdr-blue" colspan="2">ନଡ଼ୁନା</th>
+            <th class="hdr-green">ମନ୍ତବ୍ୟ</th>
+          </tr>
+          <tr>
+            <th class="hdr-blue">8</th>
+            <th class="hdr-blue">9</th>
+            <th class="hdr-blue">10</th>
+            <th class="hdr-green">11</th>
+            <th class="hdr-red">ଏକର</th>
+            <th class="hdr-red">ଡି.</th>
+            <th class="hdr-blue">ନଡ଼ୁନା</th>
+            <th class="hdr-blue">ନିସ୍ନା</th>
+            <th class="hdr-green">15</th>
+          </tr>
+          <tr>
+            <td></td>
+            <td style="text-align:center"><a href="#">${plotNo}</a></td>
+            <td></td>
+            <td></td>
+            <td style="text-align:center">0${area.split('.')[0]}00</td>
+            <td style="text-align:center">${areaHa.replace('.','')}</td>
+            <td></td>
+            <td style="text-align:center">${kissamOd}</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td style="font-weight:600">1 plot</td>
+            <td></td>
+            <td></td>
+            <td style="text-align:center">0${area.split('.')[0]}00</td>
+            <td style="text-align:center">${areaHa.replace('.','')}</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </table>
+        </div>
+
+      </div>
+      <div class="ror-footer">
+        <div>ରାଜସ୍ଵର କୁଡ଼ା ବିକାଶ ହେତୁ ${dateStr} ${timeStr} IP :103.141.116.${Math.floor(Math.random()*255)}</div>
+        <div class="ror-footer-buttons">
+          <button onclick="showSection('search')">Khatiyan Page</button>
+          <button onclick="printRecord()">Print</button>
+          <button onclick="openNewsWithAd('https://bhulekh.ori.nic.in')">Pay Land Revenue</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-container" style="margin:16px 0">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-banner ad-banner-large" data-ad-unit="ca-app-pub-1607968585289432/5703709546" style="width:100%">
+        <div style="text-align:center;padding:16px;color:#999;font-size:12px">Sponsored</div>
+      </div>
+    </div>
+
+    <div class="ror-disclaimer" style="font-size:11px;color:#888;text-align:center;margin-top:8px;line-height:1.5">
+      This is a demo view. For official records visit
+      <a href="https://bhulekh.ori.nic.in/RoRView.aspx" target="_blank" style="color:#0000cc;font-weight:600">bhulekh.ori.nic.in</a>
+    </div>
+  `;
+
+  saveRecent(district, tahasil, village, khataNo);
+  showSection('results');
+  // Load banner ads in the results section
+  setTimeout(function() { AdManager.loadBannerAds(); }, 500);
+}
+
+// ============================================================
+// Artifact downloads capability (with standalone fallback)
+// ============================================================
+let _downloads = null;
+(async function() {
+  try {
+    if (window.claude && typeof window.claude.use === 'function') {
+      _downloads = await window.claude.use('downloads');
+    }
+  } catch(e) {}
+})();
+
+async function saveFile(blob, filename) {
+  if (_downloads) {
+    try {
+      const buf = await blob.arrayBuffer();
+      await _downloads.save({ filename: filename, data: new Uint8Array(buf) });
+      return;
+    } catch(e) {}
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+let _lastDownloadData = null;
+let _lastDownloadName = null;
+
+function showDownloadPreview(dataUrl, type, filename) {
+  _lastDownloadData = dataUrl;
+  _lastDownloadName = filename;
+  const overlay = document.getElementById('download-preview');
+  const body = document.getElementById('download-preview-body');
+  document.getElementById('download-preview-title').textContent = filename;
+
+  if (type === 'image') {
+    body.innerHTML = '<img src="' + dataUrl + '" alt="RoR Record">';
+  } else {
+    body.innerHTML = '<img src="' + dataUrl.replace('data:application/pdf;', 'data:image/png;') + '" alt="RoR Record" style="display:none">';
+    // For PDF in WebView, show the image version instead
+    html2canvas(document.getElementById('ror-record'), {
+      scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false
+    }).then(function(c) {
+      body.innerHTML = '<img src="' + c.toDataURL('image/png') + '" alt="RoR Record PDF Preview">';
+    });
+  }
+  overlay.classList.add('show');
+}
+
+function closeDownloadPreview() {
+  document.getElementById('download-preview').classList.remove('show');
+  document.getElementById('download-preview-body').innerHTML = '';
+  _lastDownloadData = null;
+  _lastDownloadName = null;
+}
+
+function shareDownload() {
+  if (_lastDownloadData && window.Android && typeof window.Android.openExternalLink === 'function') {
+    // On native, the file is already saved via saveFile
+    closeDownloadPreview();
+    alert('Record saved! Check your Downloads folder.');
+  } else {
+    // Web fallback: open in new tab
+    if (_lastDownloadData) {
+      var w = window.open('');
+      if (w) {
+        w.document.write('<html><head><title>' + (_lastDownloadName || 'Record') + '</title></head><body style="margin:0;background:#000;display:flex;align-items:center;justify-content:center;min-height:100vh"><img src="' + _lastDownloadData + '" style="max-width:100%;height:auto"></body></html>');
+        w.document.close();
+      }
+    }
+    closeDownloadPreview();
+  }
+}
+
+// ============================================================
+// Download as PNG
+// ============================================================
+function downloadPNG() {
+  const el = document.getElementById('ror-record');
+  if (!el) return;
+  const btn = event.currentTarget;
+  // Show interstitial ad before download
+  AdManager.showInterstitial(function() {
+    _doDownloadPNG(el, btn);
+  });
+  if (!AdManager.hasNativeBridge() && !document.getElementById('interstitial-overlay').classList.contains('show')) {
+    _doDownloadPNG(el, btn);
+  }
+}
+function _doDownloadPNG(el, btn) {
+  btn.textContent = 'Generating...';
+  btn.disabled = true;
+  html2canvas(el, {
+    scale: 2,
+    backgroundColor: '#ffffff',
+    useCORS: true,
+    logging: false
+  }).then(canvas => {
+    const dataUrl = canvas.toDataURL('image/png');
+    // Show image on screen in a preview overlay
+    showDownloadPreview(dataUrl, 'image', 'RoR_Record_' + new Date().toISOString().slice(0,10) + '.png');
+    canvas.toBlob(function(blob) {
+      saveFile(blob, 'RoR_Record_' + new Date().toISOString().slice(0,10) + '.png');
+    }, 'image/png');
+    btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="6" cy="6" r="1.5"/><path d="M14 10l-3-3L4 14"/></svg> PNG';
+    btn.disabled = false;
+  }).catch(() => {
+    btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="6" cy="6" r="1.5"/><path d="M14 10l-3-3L4 14"/></svg> PNG';
+    btn.disabled = false;
+    alert('Could not generate PNG. Please try Print instead.');
+  });
+}
+
+// ============================================================
+// Download as PDF
+// ============================================================
+function downloadPDF() {
+  const el = document.getElementById('ror-record');
+  if (!el) return;
+  const btn = event.currentTarget;
+  // Show interstitial ad before download
+  AdManager.showInterstitial(function() {
+    _doDownloadPDF(el, btn);
+  });
+  if (!AdManager.hasNativeBridge() && !document.getElementById('interstitial-overlay').classList.contains('show')) {
+    _doDownloadPDF(el, btn);
+  }
+}
+function _doDownloadPDF(el, btn) {
+  btn.textContent = 'Generating...';
+  btn.disabled = true;
+  html2canvas(el, {
+    scale: 2,
+    backgroundColor: '#ffffff',
+    useCORS: true,
+    logging: false
+  }).then(canvas => {
+    const { jsPDF } = window.jspdf;
+    const imgData = canvas.toDataURL('image/png');
+    const imgW = canvas.width;
+    const imgH = canvas.height;
+    const pdfW = 210;
+    const pdfH = (imgH * pdfW) / imgW;
+    const pdf = new jsPDF('p', 'mm', pdfH > 297 ? [pdfW, pdfH] : 'a4');
+    pdf.addImage(imgData, 'PNG', 0, 0, pdfW, pdfH);
+    const pdfDataUrl = pdf.output('datauristring');
+    // Show PDF preview on screen
+    showDownloadPreview(pdfDataUrl, 'pdf', 'RoR_Record_' + new Date().toISOString().slice(0,10) + '.pdf');
+    const pdfBlob = pdf.output('blob');
+    saveFile(pdfBlob, 'RoR_Record_' + new Date().toISOString().slice(0,10) + '.pdf');
+    btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2z"/><path d="M14 2v4h4M8 13h4M8 9h4M8 5h1"/></svg> PDF';
+    btn.disabled = false;
+  }).catch(() => {
+    btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2z"/><path d="M14 2v4h4M8 13h4M8 9h4M8 5h1"/></svg> PDF';
+    btn.disabled = false;
+    alert('Could not generate PDF. Please try Print instead.');
+  });
+}
+
+// ============================================================
+// Print Record
+// ============================================================
+function printRecord() {
+  const el = document.getElementById('ror-record');
+  if (!el) return;
+  const win = window.open('', '_blank');
+  win.document.write('<html><head><title>RoR Record</title>');
+  win.document.write('<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;700&display=swap" rel="stylesheet">');
+  win.document.write('<style>body{font-family:"Noto Sans Oriya","Noto Sans",sans-serif;margin:20px;color:#000}');
+  win.document.write('.ror-document{border:1px solid #000;max-width:900px;margin:0 auto}');
+  win.document.write('.ror-doc-header{background:#fff;text-align:center;padding:12px 10px 8px;border-bottom:2px solid #000}');
+  win.document.write('.ror-bhulekh-banner{display:flex;align-items:center;justify-content:center;gap:10px}.ror-emblem{width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:36px}');
+  win.document.write('.ror-bhulekh-title{font-size:20px;font-weight:700;letter-spacing:1px}.b-blue{color:#0000cc}.b-red{color:#cc0000}.b-green{color:#008800}.b-orange{color:#cc6600}');
+  win.document.write('.ror-bhulekh-sub{font-size:12px;color:#333;letter-spacing:0.5px}');
+  win.document.write('.ror-doc-body{padding:12px;background:#fff}.ror-title{text-align:center;font-size:20px;font-weight:700;color:#0000cc;margin:8px 0 12px}');
+  win.document.write('.ror-meta-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-bottom:12px;font-size:12px;line-height:1.8}.ror-meta-left{color:#cc0000}.ror-meta-mid{color:#000}.ror-meta-right{color:#0000cc}');
+  win.document.write('.ror-table{width:100%;border-collapse:collapse;font-size:12px}.ror-table th,.ror-table td{border:1px solid #000;padding:4px 6px;text-align:left;vertical-align:top}');
+  win.document.write('.ror-table th{background:#fff;font-weight:600;font-size:11px}.hdr-red{color:#cc0000}.hdr-blue{color:#0000cc}.hdr-green{color:#008800}');
+  win.document.write('.ror-stamp{text-align:center;padding:10px;border:1px solid #000;font-size:11px;color:#666;margin:8px 0;text-transform:uppercase;letter-spacing:1px}');
+  win.document.write('.ror-footer{background:#fff;padding:8px 12px;border-top:1px solid #000;font-size:11px;color:#cc0000;font-weight:600}.ror-footer-buttons{display:none}');
+  win.document.write('.ad-container{display:none}.ror-disclaimer{display:none}');
+  win.document.write('@media print{body{margin:0}.ror-document{border:none}}</style></head><body>');
+  win.document.write(el.outerHTML);
+  win.document.write('</body></html>');
+  win.document.close();
+  setTimeout(() => { win.print(); }, 500);
+}
+
+// ============================================================
+// Recent Searches (localStorage)
+// ============================================================
+function saveRecent(district, tahasil, village, khata) {
+  try {
+    let recent = JSON.parse(localStorage.getItem('ob_recent') || '[]');
+    recent.unshift({ district, tahasil, village, khata, time: Date.now() });
+    if (recent.length > 5) recent = recent.slice(0, 5);
+    localStorage.setItem('ob_recent', JSON.stringify(recent));
+    renderRecent();
+  } catch(e) {}
+}
+
+function renderRecent() {
+  try {
+    const recent = JSON.parse(localStorage.getItem('ob_recent') || '[]');
+    const el = document.getElementById('recent-searches');
+    if (!recent.length) {
+      el.innerHTML = '<div class="empty-state"><p>No recent searches yet.<br>Start by searching a land record.</p></div>';
+      return;
+    }
+    el.innerHTML = recent.map(r => `
+      <div class="news-item" onclick="quickSearch('${r.district}','${r.tahasil}','${r.village}','${r.khata}')">
+        <div class="news-thumb" style="width:40px;height:40px;font-size:16px;border-radius:10px">📋</div>
+        <div class="news-body">
+          <div class="news-title">${r.village}, ${r.tahasil}</div>
+          <div class="news-meta">${r.district} &middot; Khata #${r.khata} &middot; ${timeAgo(r.time)}</div>
+        </div>
+      </div>
+    `).join('');
+  } catch(e) {}
+}
+
+function quickSearch(dist, tah, vil, khata) {
+  document.getElementById('sel-district').value = dist;
+  onDistrictChange();
+  setTimeout(() => {
+    document.getElementById('sel-tahasil').value = tah;
+    onTahasilChange();
+    setTimeout(() => {
+      document.getElementById('sel-village').value = vil;
+      setSearchTab('khata');
+      document.getElementById('inp-khata').value = khata;
+      showSection('search');
+    }, 50);
+  }, 50);
+}
+
+function timeAgo(ts) {
+  const diff = Date.now() - ts;
+  const mins = Math.floor(diff / 60000);
+  if (mins < 60) return mins + 'm ago';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + 'h ago';
+  return Math.floor(hrs / 24) + 'd ago';
+}
+
+// ============================================================
+// News
+// ============================================================
+function filterNews(cat) {
+  currentNewsFilter = cat;
+  document.querySelectorAll('.filter-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.filter === cat);
+  });
+  renderNews();
+}
+
+function renderNews() {
+  const filtered = currentNewsFilter === 'all'
+    ? NEWS_DATA
+    : NEWS_DATA.filter(n => n.cat === currentNewsFilter);
+  const el = document.getElementById('news-list');
+  if (!filtered.length) {
+    el.innerHTML = '<div class="empty-state"><p>No news in this category.</p></div>';
+    return;
+  }
+  el.innerHTML = filtered.map(n => {
+    const catLabels = { scheme: 'Govt Scheme', price: 'MSP & Prices', weather: 'Weather', tech: 'Agri-Tech' };
+    const catColors = { scheme: { bg: '#fff7ed', text: '#ea580c', thumb: '#ffedd5' }, price: { bg: '#f0fdf4', text: '#16a34a', thumb: '#dcfce7' }, weather: { bg: '#eff6ff', text: '#2563eb', thumb: '#dbeafe' }, tech: { bg: '#faf5ff', text: '#9333ea', thumb: '#f3e8ff' } };
+    const cc = catColors[n.cat] || catColors.scheme;
+    return `
+      <a href="https://news.google.com/search?q=Odisha+${encodeURIComponent(n.title.split(' ').slice(0,4).join(' '))}&hl=en-IN" target="_blank" style="text-decoration:none;color:inherit">
+        <div class="news-item">
+          <div class="news-thumb" style="background:${cc.thumb}">${n.icon}</div>
+          <div class="news-body">
+            <span class="news-category" style="background:${cc.bg};color:${cc.text}">${catLabels[n.cat] || n.cat}</span>
+            <div class="news-title">${n.title}</div>
+            <div class="news-meta">${n.source} &middot; ${n.time}</div>
+          </div>
+        </div>
+      </a>
+    `;
+  }).join('');
+}
+
+// ============================================================
+// Theme Toggle
+// ============================================================
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  try { localStorage.setItem('ob_theme', next); } catch(e) {}
+  updateThemeUI(next);
+}
+
+function updateThemeUI(theme) {
+  const label = document.getElementById('theme-label');
+  const iconLight = document.getElementById('theme-icon-light');
+  const iconDark = document.getElementById('theme-icon-dark');
+  const toggle = document.getElementById('theme-toggle');
+  const knob = document.getElementById('theme-toggle-knob');
+  if (!label) return;
+  if (theme === 'dark') {
+    label.textContent = 'Dark Mode';
+    if (iconLight) iconLight.style.display = 'none';
+    if (iconDark) iconDark.style.display = '';
+    if (toggle) toggle.style.background = 'var(--accent)';
+    if (knob) knob.style.transform = 'translateX(20px)';
+  } else {
+    label.textContent = 'Light Mode';
+    if (iconLight) iconLight.style.display = '';
+    if (iconDark) iconDark.style.display = 'none';
+    if (toggle) toggle.style.background = 'var(--slate-300)';
+    if (knob) knob.style.transform = 'translateX(0)';
+  }
+}
+
+function clearSearchHistory() {
+  try {
+    localStorage.removeItem('ob_recent');
+    renderRecent();
+    alert('Search history cleared.');
+  } catch(e) {}
+}
+
+// ============================================================
+// Smart Notification System
+// ============================================================
+let notifInterval = null;
+let lastNotifIndex = -1;
+
+function enableNotifications() {
+  try { localStorage.setItem('ob_notif', 'enabled'); } catch(e) {}
+  startNotifCycle();
+  document.getElementById('notif-cta').style.display = 'none';
+  showInAppNotif();
+}
+
+function showInAppNotif() {
+  const idx = (lastNotifIndex + 1) % NEWS_DATA.length;
+  lastNotifIndex = idx;
+  const news = NEWS_DATA[idx];
+  const banner = document.getElementById('notif-banner');
+  document.getElementById('notif-text').textContent = news.icon + ' ' + news.title;
+  document.getElementById('notif-dot').style.display = '';
+  banner.style.display = 'flex';
+  banner.style.borderColor = getCatColor(news.cat);
+}
+
+function getCatColor(cat) {
+  const colors = { scheme: '#ea580c', price: '#b45309', weather: '#2563eb', tech: '#7c3aed' };
+  return colors[cat] || 'var(--accent)';
+}
+
+function sendPushNotification() {
+  showInAppNotif();
+}
+
+function openNotifWithAd() {
+  document.getElementById('notif-banner').style.display = 'none';
+  document.getElementById('notif-dot').style.display = 'none';
+  AdManager.showInterstitial(function() {
+    showSection('news');
+  });
+  if (!AdManager.hasNativeBridge() && !document.getElementById('interstitial-overlay').classList.contains('show')) {
+    showSection('news');
+  }
+}
+
+// Called from Android native when user clicks a push notification
+window.onNotificationClick = function(newsIndex) {
+  AdManager.showInterstitial(function() {
+    showSection('news');
+    if (typeof newsIndex === 'number' && NEWS_DATA[newsIndex]) {
+      var news = NEWS_DATA[newsIndex];
+      if (news.url) {
+        openNewsWithAd(news.url);
+      }
+    }
+  });
+};
+
+function startNotifCycle() {
+  if (notifInterval) clearInterval(notifInterval);
+  sendPushNotification();
+  notifInterval = setInterval(sendPushNotification, 30 * 60 * 1000);
+}
+
+function initNotifications() {
+  try {
+    const enabled = localStorage.getItem('ob_notif');
+    if (enabled === 'enabled') {
+      document.getElementById('notif-cta').style.display = 'none';
+      startNotifCycle();
+    } else {
+      document.getElementById('notif-cta').style.display = 'block';
+      document.getElementById('notif-banner').style.display = 'none';
+    }
+  } catch(e) {
+    document.getElementById('notif-cta').style.display = 'block';
+    document.getElementById('notif-banner').style.display = 'none';
+  }
+}
+
+// ============================================================
+// Init
+// ============================================================
+(function initTheme() {
+  try {
+    const saved = localStorage.getItem('ob_theme');
+    if (saved) {
+      document.documentElement.setAttribute('data-theme', saved);
+      updateThemeUI(saved);
+    } else {
+      updateThemeUI('light');
+    }
+  } catch(e) {
+    updateThemeUI('light');
+  }
+})();
+populateDistricts();
+renderRecent();
+renderNews();
+initNotifications();
+
+// ============================================================
+// AdMob Integration - Smart Ad Management
+// Ad Unit IDs (Real Production IDs)
+// ============================================================
+const AD_CONFIG = {
+  APP_ID: 'ca-app-pub-1607968585289432~8379195538',
+  APP_OPEN: 'ca-app-pub-1607968585289432/1187101228',
+  INTERSTITIAL: 'ca-app-pub-1607968585289432/5753032196',
+  NATIVE: 'ca-app-pub-1607968585289432/3126868851',
+  BANNER: 'ca-app-pub-1607968585289432/5703709546',
+  REWARDED: 'ca-app-pub-1607968585289432/1155311631',
+  REWARDED_INTER: 'ca-app-pub-1607968585289432/3929969582'
+};
+
+const AdManager = {
+  interstitialCount: 0,
+  lastInterstitialTime: 0,
+  interstitialFrequency: 2,
+  interstitialCooldown: 30000,
+  pendingUrl: null,
+  interstitialTimer: null,
+  countdown: 5,
+
+  init() {
+    this.requestAppOpenAd();
+    this.loadBannerAds();
+    this.preloadInterstitial();
+  },
+
+  hasNativeBridge() {
+    return window.Android && typeof window.Android.showInterstitial === 'function';
+  },
+
+  requestAppOpenAd() {
+    if (this.hasNativeBridge()) {
+      try { window.Android.showAppOpenAd(AD_CONFIG.APP_OPEN); } catch(e) {}
+    }
+  },
+
+  loadBannerAds() {
+    if (this.hasNativeBridge()) {
+      try {
+        document.querySelectorAll('[data-ad-unit]').forEach(el => {
+          if (el.id.includes('banner')) {
+            window.Android.loadBanner(AD_CONFIG.BANNER, el.id);
+          }
+        });
+      } catch(e) {}
+    } else {
+      document.querySelectorAll('.ad-container').forEach(el => {
+        el.style.display = 'none';
+      });
+    }
+  },
+
+  preloadInterstitial() {
+    if (this.hasNativeBridge()) {
+      try { window.Android.preloadInterstitial(AD_CONFIG.INTERSTITIAL); } catch(e) {}
+    }
+  },
+
+  shouldShowInterstitial() {
+    this.interstitialCount++;
+    const now = Date.now();
+    if (now - this.lastInterstitialTime < this.interstitialCooldown) return false;
+    if (this.interstitialCount % this.interstitialFrequency !== 0) return false;
+    return true;
+  },
+
+  showInterstitial(onComplete) {
+    if (this.hasNativeBridge()) {
+      try {
+        window.Android.showInterstitial(AD_CONFIG.INTERSTITIAL);
+        this.lastInterstitialTime = Date.now();
+        if (onComplete) setTimeout(onComplete, 500);
+        return;
+      } catch(e) {}
+    }
+    this.showWebInterstitial(onComplete);
+  },
+
+  showWebInterstitial(onComplete) {
+    const overlay = document.getElementById('interstitial-overlay');
+    const closeBtn = document.getElementById('interstitial-close');
+    const timerEl = document.getElementById('interstitial-timer');
+    overlay.classList.add('show');
+    closeBtn.style.display = 'none';
+    this.countdown = 5;
+    document.getElementById('interstitial-countdown').textContent = this.countdown;
+    this.lastInterstitialTime = Date.now();
+
+    this.interstitialTimer = setInterval(() => {
+      this.countdown--;
+      document.getElementById('interstitial-countdown').textContent = this.countdown;
+      if (this.countdown <= 0) {
+        clearInterval(this.interstitialTimer);
+        closeBtn.style.display = 'flex';
+        timerEl.innerHTML = '<span style="color:var(--accent);font-weight:600">You can close this ad now</span>';
+        if (onComplete) {
+          this._pendingComplete = onComplete;
+        }
+      }
+    }, 1000);
+  },
+
+  showRewarded(onReward) {
+    if (this.hasNativeBridge()) {
+      try {
+        window.Android.showRewarded(AD_CONFIG.REWARDED);
+        window._onRewardEarned = onReward;
+        return;
+      } catch(e) {}
+    }
+    const overlay = document.getElementById('rewarded-overlay');
+    overlay.classList.add('show');
+    if (onReward) setTimeout(onReward, 3000);
+  },
+
+  showNativeAd(containerId) {
+    if (this.hasNativeBridge()) {
+      try { window.Android.loadNative(AD_CONFIG.NATIVE, containerId); } catch(e) {}
+    }
+  }
+};
+
+function closeInterstitial() {
+  const overlay = document.getElementById('interstitial-overlay');
+  overlay.classList.remove('show');
+  if (AdManager.interstitialTimer) clearInterval(AdManager.interstitialTimer);
+  if (AdManager._pendingComplete) {
+    AdManager._pendingComplete();
+    AdManager._pendingComplete = null;
+  }
+  if (AdManager.pendingUrl) {
+    window.open(AdManager.pendingUrl, '_blank');
+    AdManager.pendingUrl = null;
+  }
+}
+
+function closeRewarded() {
+  document.getElementById('rewarded-overlay').classList.remove('show');
+}
+
+// Called from Android native when reward earned
+function onRewardEarned() {
+  if (window._onRewardEarned) {
+    window._onRewardEarned();
+    window._onRewardEarned = null;
+  }
+}
+
+// Show interstitial before opening external links (farmer tools, etc.)
+function showAdBeforeLink(event, url) {
+  event.preventDefault();
+  if (AdManager.shouldShowInterstitial()) {
+    AdManager.pendingUrl = url;
+    AdManager.showInterstitial(function() {
+      window.open(url, '_blank');
+      AdManager.pendingUrl = null;
+    });
+  } else {
+    window.open(url, '_blank');
+  }
+}
+
+// Override notification click to show interstitial
+const _origShowSection = showSection;
+let _newsAdClickCount = 0;
+const _origNotifAction = document.querySelector('.notif-action');
+if (_origNotifAction) {
+  _origNotifAction.onclick = function() {
+    if (AdManager.shouldShowInterstitial()) {
+      AdManager.showInterstitial(function() { _origShowSection('news'); });
+    } else {
+      _origShowSection('news');
+    }
+  };
+}
+
+// ============================================================
+// Enhanced News Rendering with Native Ads
+// ============================================================
+const _origRenderNews = renderNews;
+renderNews = function() {
+  const filtered = currentNewsFilter === 'all'
+    ? NEWS_DATA
+    : NEWS_DATA.filter(n => n.cat === currentNewsFilter);
+  const el = document.getElementById('news-list');
+  if (!filtered.length) {
+    el.innerHTML = '<div class="empty-state"><p>No news in this category.</p></div>';
+    return;
+  }
+  let html = '';
+  filtered.forEach((n, i) => {
+    const catLabels = { scheme: 'Govt Scheme', price: 'MSP & Prices', weather: 'Weather', tech: 'Agri-Tech' };
+    const catColors = { scheme: { bg: '#fff7ed', text: '#ea580c', thumb: '#ffedd5' }, price: { bg: '#f0fdf4', text: '#16a34a', thumb: '#dcfce7' }, weather: { bg: '#eff6ff', text: '#2563eb', thumb: '#dbeafe' }, tech: { bg: '#faf5ff', text: '#9333ea', thumb: '#f3e8ff' } };
+    const cc = catColors[n.cat] || catColors.scheme;
+    const newsUrl = 'https://news.google.com/search?q=Odisha+' + encodeURIComponent(n.title.split(' ').slice(0,4).join(' ')) + '&hl=en-IN';
+    html += `
+      <div class="news-item" onclick="openNewsWithAd('${newsUrl.replace(/'/g, "\\'")}')">
+        <div class="news-thumb" style="background:${cc.thumb}">${n.icon}</div>
+        <div class="news-body">
+          <span class="news-category" style="background:${cc.bg};color:${cc.text}">${catLabels[n.cat] || n.cat}</span>
+          <div class="news-title">${n.title}</div>
+          <div class="news-meta">${n.source} &middot; ${n.time}</div>
+        </div>
+      </div>
+    `;
+    // Insert native ad after every 3rd news item
+    if ((i + 1) % 3 === 0 && i < filtered.length - 1) {
+      html += `
+        <div class="ad-native-card" id="ad-native-${i}">
+          <span class="ad-label">Sponsored</span>
+          <div class="ad-banner" data-ad-unit="${AD_CONFIG.NATIVE}" style="width:100%;min-height:80px;border:none">
+            <span style="font-size:10px">Advertisement</span>
+          </div>
+        </div>
+      `;
+    }
+  });
+  el.innerHTML = html;
+  // Load native ads via bridge
+  filtered.forEach((n, i) => {
+    if ((i + 1) % 3 === 0) {
+      AdManager.showNativeAd('ad-native-' + i);
+    }
+  });
+};
+
+function openNewsWithAd(url) {
+  _newsAdClickCount++;
+  AdManager.pendingUrl = url;
+  AdManager.showInterstitial(function() {
+    if (AdManager.hasNativeBridge()) {
+      try { window.Android.openExternalLink(url); } catch(e) { window.open(url, '_blank'); }
+    } else {
+      window.open(url, '_blank');
+    }
+    AdManager.pendingUrl = null;
+  });
+}
+
+// Add banner ad after search results
+const _origShowResults = showResults;
+showResults = function(district, tahasil, village, searchVal) {
+  _origShowResults(district, tahasil, village, searchVal);
+  const container = document.getElementById('results-container');
+  const adHtml = `
+    <div class="ad-container" style="margin-top:16px">
+      <span class="ad-label">Ad</span>
+      <div class="ad-banner ad-banner-large" id="ad-results" data-ad-unit="${AD_CONFIG.BANNER}" style="width:100%">
+        <span>Advertisement</span>
+      </div>
+    </div>
+  `;
+  container.insertAdjacentHTML('beforeend', adHtml);
+  AdManager.showNativeAd('ad-results');
+};
+
+// Initialize Ad Manager
+setTimeout(() => { AdManager.init(); }, 1000);
+
+// Re-render news with ad integration
+renderNews();
+
+// ===== LANGUAGE / TRANSLATION ENGINE =====
+const translations = {
+  en: {
+    app_title: 'Odisha Land Records',
+    app_subtitle: 'Odisha &middot; Land Records',
+    hero_title: 'Odisha Land Records',
+    hero_sub: 'Record of Rights (RoR)',
+    districts: 'Districts',
+    tahasils: 'Tahasils',
+    villages: 'Villages',
+    quick_actions: 'Quick Actions',
+    search_ror: 'Search RoR',
+    plot_details: 'Plot Details',
+    by_name: 'By Name',
+    farmers_news_btn: 'Farmers News',
+    farmer_tools: 'Farmer Tools',
+    recent_searches: 'Recent Searches',
+    search_land_records: 'Search Land Records',
+    search_land_records_sub: 'Find your land records easily',
+    label_district: 'District',
+    label_tahasil: 'Tahasil',
+    label_village: 'Village',
+    search_by: 'Search By',
+    tab_khata: 'Khata No.',
+    tab_plot: 'Plot No.',
+    tab_tenant: 'Tenant Name',
+    label_khata: 'Khata Number',
+    label_plot: 'Plot Number',
+    label_tenant: 'Tenant Name',
+    btn_search: 'Search Records',
+    nav_home: 'Home',
+    nav_search: 'Search',
+    nav_news: 'News',
+    nav_info: 'Info',
+    nav_settings: 'Settings',
+    farmers_news_heading: 'Farmers News',
+    about_help: 'About &amp; Help',
+    source_info: 'Source of Information',
+    disclaimer: 'Disclaimer',
+    privacy_policy: 'Privacy Policy',
+    terms_conditions: 'Terms &amp; Conditions',
+    enable_news_notif: 'Enable News Notifications',
+    btn_enable_notif: 'Enable Notifications',
+    settings_heading: 'Settings',
+    appearance: 'Appearance',
+    theme: 'Theme',
+    settings_language: 'Language',
+    data_storage: 'Data &amp; Storage',
+    clear_history: 'Clear Search History',
+    select_district: '-- Select District --',
+    select_tahasil: '-- Select Tahasil --',
+    select_village: '-- Select Village --'
+  },
+  od: {
+    app_title: '<span class="odia">ଓଡ଼ିଶା ଜମି ଅଭିଲେଖ</span>',
+    app_subtitle: '<span class="odia">ଓଡ଼ିଶା &middot; ଜମି ଅଭିଲେଖ</span>',
+    hero_title: '<span class="odia">ଓଡ଼ିଶା ଜମି ଅଭିଲେଖ</span>',
+    hero_sub: '<span class="odia">ଅଧିକାର ଅଭିଲେଖ (RoR)</span>',
+    districts: '<span class="odia">ଜିଲ୍ଲା</span>',
+    tahasils: '<span class="odia">ତହସିଲ</span>',
+    villages: '<span class="odia">ଗ୍ରାମ</span>',
+    quick_actions: '<span class="odia">ଦ୍ରୁତ କାର୍ଯ୍ୟ</span>',
+    search_ror: '<span class="odia">ଅଭିଲେଖ ଖୋଜନ୍ତୁ</span>',
+    plot_details: '<span class="odia">ପ୍ଲଟ ବିବରଣୀ</span>',
+    by_name: '<span class="odia">ନାମ ଅନୁସାରେ</span>',
+    farmers_news_btn: '<span class="odia">କୃଷକ ସମାଚାର</span>',
+    farmer_tools: '<span class="odia">କୃଷକ ଉପକରଣ</span>',
+    recent_searches: '<span class="odia">ସାମ୍ପ୍ରତିକ ଖୋଜ</span>',
+    search_land_records: '<span class="odia">ଜମି ଅଭିଲେଖ ଖୋଜନ୍ତୁ</span>',
+    search_land_records_sub: '<span class="odia">ସହଜରେ ଆପଣଙ୍କ ଜମି ଅଭିଲେଖ ଖୋଜନ୍ତୁ</span>',
+    label_district: '<span class="odia">ଜିଲ୍ଲା</span>',
+    label_tahasil: '<span class="odia">ତହସିଲ</span>',
+    label_village: '<span class="odia">ଗ୍ରାମ</span>',
+    search_by: '<span class="odia">ଖୋଜ ପ୍ରକାର</span>',
+    tab_khata: '<span class="odia">ଖାତା ନଂ.</span>',
+    tab_plot: '<span class="odia">ପ୍ଲଟ ନଂ.</span>',
+    tab_tenant: '<span class="odia">ରୟତ ନାମ</span>',
+    label_khata: '<span class="odia">ଖାତା ନମ୍ବର</span>',
+    label_plot: '<span class="odia">ପ୍ଲଟ ନମ୍ବର</span>',
+    label_tenant: '<span class="odia">ରୟତ ନାମ</span>',
+    btn_search: '<span class="odia">ଅଭିଲେଖ ଖୋଜନ୍ତୁ</span>',
+    nav_home: '<span class="odia">ମୂଳ</span>',
+    nav_search: '<span class="odia">ଖୋଜ</span>',
+    nav_news: '<span class="odia">ସମାଚାର</span>',
+    nav_info: '<span class="odia">ତଥ୍ୟ</span>',
+    nav_settings: '<span class="odia">ସେଟିଂ</span>',
+    farmers_news_heading: '<span class="odia">କୃଷକ ସମାଚାର</span>',
+    about_help: '<span class="odia">ବିଷୟରେ ଏବଂ ସାହାଯ୍ୟ</span>',
+    source_info: '<span class="odia">ତଥ୍ୟ ଉତ୍ସ</span>',
+    disclaimer: '<span class="odia">ଦାବି ପରିତ୍ୟାଗ</span>',
+    privacy_policy: '<span class="odia">ଗୋପନୀୟତା ନୀତି</span>',
+    terms_conditions: '<span class="odia">ନିୟମ ଏବଂ ସର୍ତ୍ତ</span>',
+    enable_news_notif: '<span class="odia">ସମାଚାର ସୂଚନା ସକ୍ରିୟ କରନ୍ତୁ</span>',
+    btn_enable_notif: '<span class="odia">ସୂଚନା ସକ୍ରିୟ କରନ୍ତୁ</span>',
+    settings_heading: '<span class="odia">ସେଟିଂ</span>',
+    appearance: '<span class="odia">ରୂପ</span>',
+    theme: '<span class="odia">ଥିମ</span>',
+    settings_language: '<span class="odia">ଭାଷା</span>',
+    data_storage: '<span class="odia">ତଥ୍ୟ ଏବଂ ସଂରକ୍ଷଣ</span>',
+    clear_history: '<span class="odia">ଖୋଜ ଇତିହାସ ସଫା କରନ୍ତୁ</span>',
+    select_district: '<span class="odia">-- ଜିଲ୍ଲା ବାଛନ୍ତୁ --</span>',
+    select_tahasil: '<span class="odia">-- ତହସିଲ ବାଛନ୍ତୁ --</span>',
+    select_village: '<span class="odia">-- ଗ୍ରାମ ବାଛନ୍ତୁ --</span>'
+  },
+  both: {
+    app_title: '<span class="odia">ଓଡ଼ିଶା</span> Land Records',
+    app_subtitle: 'Odisha &middot; <span class="odia">ଜମି ଅଭିଲେଖ</span>',
+    hero_title: '<span class="odia">ଓଡ଼ିଶା</span> Land Records',
+    hero_sub: 'Record of Rights (RoR) &middot; <span class="odia">ଅଧିକାର ଅଭିଲେଖ</span>',
+    districts: 'Districts',
+    tahasils: 'Tahasils',
+    villages: 'Villages',
+    quick_actions: 'Quick Actions',
+    search_ror: 'Search RoR<br><span class="odia" style="font-size:10px;font-weight:400;opacity:0.7">ଖୋଜନ୍ତୁ</span>',
+    plot_details: 'Plot Details<br><span class="odia" style="font-size:10px;font-weight:400;opacity:0.7">ପ୍ଲଟ ବିବରଣୀ</span>',
+    by_name: 'By Name<br><span class="odia" style="font-size:10px;font-weight:400;opacity:0.7">ନାମ ଅନୁସାରେ</span>',
+    farmers_news_btn: 'Farmers News<br><span class="odia" style="font-size:10px;font-weight:400;opacity:0.7">କୃଷକ ସମାଚାର</span>',
+    farmer_tools: 'Farmer Tools / <span class="odia">କୃଷକ ଉପକରଣ</span>',
+    recent_searches: 'Recent Searches',
+    search_land_records: 'Search Land Records',
+    search_land_records_sub: '<span class="odia">ଜମି ଅଭିଲେଖ ଖୋଜନ୍ତୁ</span>',
+    label_district: 'District / <span class="odia">ଜିଲ୍ଲା</span>',
+    label_tahasil: 'Tahasil / <span class="odia">ତହସିଲ</span>',
+    label_village: 'Village / <span class="odia">ଗ୍ରାମ</span>',
+    search_by: 'Search By',
+    tab_khata: 'Khata No.',
+    tab_plot: 'Plot No.',
+    tab_tenant: 'Tenant Name',
+    label_khata: 'Khata Number / <span class="odia">ଖାତା ନମ୍ବର</span>',
+    label_plot: 'Plot Number / <span class="odia">ପ୍ଲଟ ନମ୍ବର</span>',
+    label_tenant: 'Tenant Name / <span class="odia">ରୟତ ନାମ</span>',
+    btn_search: 'Search Records',
+    nav_home: 'Home',
+    nav_search: 'Search',
+    nav_news: 'News',
+    nav_info: 'Info',
+    nav_settings: 'Settings',
+    farmers_news_heading: 'Farmers News',
+    about_help: 'About &amp; Help',
+    source_info: 'Source of Information',
+    disclaimer: 'Disclaimer',
+    privacy_policy: 'Privacy Policy',
+    terms_conditions: 'Terms &amp; Conditions',
+    enable_news_notif: 'Enable News Notifications',
+    btn_enable_notif: 'Enable Notifications',
+    settings_heading: 'Settings',
+    appearance: 'Appearance',
+    theme: 'Theme',
+    settings_language: 'Language / <span class="odia">ଭାଷା</span>',
+    data_storage: 'Data &amp; Storage',
+    clear_history: 'Clear Search History',
+    select_district: '-- Select District --',
+    select_tahasil: '-- Select Tahasil --',
+    select_village: '-- Select Village --'
+  }
+};
+
+let currentLang = 'en';
+try { currentLang = localStorage.getItem('ob_lang') || 'en'; } catch(e) {}
+
+function applyTranslations(lang) {
+  const dict = translations[lang];
+  if (!dict) return;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+  document.documentElement.lang = lang === 'od' ? 'or' : 'en';
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  try { localStorage.setItem('ob_lang', lang); } catch(e) {}
+  applyTranslations(lang);
+  updateLangCheckmarks(lang);
+}
+
+function updateLangCheckmarks(lang) {
+  ['en', 'od', 'both'].forEach(l => {
+    const check = document.getElementById('lang-check-' + l);
+    if (check) {
+      if (l === lang) {
+        check.style.background = 'var(--accent)';
+        check.style.color = '#fff';
+      } else {
+        check.style.background = 'var(--border)';
+        check.style.color = 'var(--text-muted)';
+      }
+    }
+  });
+}
+
+// Apply saved language on load
+applyTranslations(currentLang);
+updateLangCheckmarks(currentLang);
+</script>
+</body>
+</html>
