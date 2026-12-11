@@ -61,7 +61,7 @@ This App displays advertisements through Google AdMob. The developers are not re
 
 ## Contact
 
-If you have any concerns or find any inaccuracies, please report them on our [GitHub Repository](https://github.com/AwareNivrutti/Odisa-land-recods/issues).
+If you have any concerns or find any inaccuracies, please report them on our [GitHub Repository](https://github.com/awares2011-ship-it/Odisa-land-recods/issues).
 
 ---
 

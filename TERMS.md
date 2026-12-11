@@ -76,7 +76,7 @@ If any provision of these Terms is found to be invalid or unenforceable, the rem
 
 ## Contact
 
-For questions about these Terms, please open an issue on our [GitHub Repository](https://github.com/AwareNivrutti/Odisa-land-recods/issues).
+For questions about these Terms, please open an issue on our [GitHub Repository](https://github.com/awares2011-ship-it/Odisa-land-recods/issues).
 
 ---
 

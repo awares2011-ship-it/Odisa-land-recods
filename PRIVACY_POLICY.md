@@ -67,7 +67,7 @@ We may update this Privacy Policy from time to time. Any changes will be reflect
 
 ## Contact
 
-If you have any questions or concerns about this Privacy Policy, please open an issue on our [GitHub Repository](https://github.com/AwareNivrutti/Odisa-land-recods/issues).
+If you have any questions or concerns about this Privacy Policy, please open an issue on our [GitHub Repository](https://github.com/awares2011-ship-it/Odisa-land-recods/issues).
 
 ---
 

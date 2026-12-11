@@ -85,4 +85,4 @@ Everyone
 odishalandrecords.app@gmail.com
 
 ## Privacy Policy URL
-https://awarenivrutti.github.io/Odisa-land-recods/privacy-policy.html
+https://awares2011-ship-it.github.io/Odisa-land-recods/privacy-policy.html
