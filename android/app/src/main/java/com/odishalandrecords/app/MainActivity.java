@@ -20,6 +20,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.OneTimeWorkRequest;
 import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
 
@@ -108,9 +109,16 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void scheduleNewsNotifications() {
+        // Fire one notification immediately on app launch
+        OneTimeWorkRequest immediateWork = new OneTimeWorkRequest.Builder(
+            NewsNotificationWorker.class)
+            .build();
+        WorkManager.getInstance(this).enqueue(immediateWork);
+
+        // Schedule repeating every 30 minutes
         PeriodicWorkRequest newsWork = new PeriodicWorkRequest.Builder(
             NewsNotificationWorker.class, 30, TimeUnit.MINUTES)
-            .setInitialDelay(1, TimeUnit.MINUTES)
+            .setInitialDelay(30, TimeUnit.MINUTES)
             .build();
 
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
